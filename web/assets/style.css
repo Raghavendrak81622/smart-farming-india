@@ -27,6 +27,12 @@ h2{font-size:1.5rem;letter-spacing:-.04em}h3{font-size:1.17rem;letter-spacing:-.
 .summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 15px}.summary .tag{font-size:.77rem;background:#e9efd8;padding:4px 8px;border-radius:5px;color:#36553a}
 .section{margin:17px 0 0;border-top:1px solid #e8ece3;padding-top:14px}
 .details{border:1px solid var(--border);border-radius:8px;margin-top:9px;padding:10px 12px}
+.soil-reading{display:grid;align-content:start;gap:7px}
+.soil-review{background:#f7faf1}
+.soil-review-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.soil-warning{grid-column:1/-1;color:#80431e}
+.soil-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px}
+.soil-actions .quote-button{margin-top:0}
 summary{cursor:pointer;color:var(--green);font-weight:700;font-size:.9rem}.details[open] summary{margin-bottom:9px}
 .watch{display:grid;gap:10px}.watch p{margin-top:3px}
 .price{max-width:280px;margin-top:10px}
@@ -45,6 +51,8 @@ thead th{background:#eff4e8}tbody tr:last-child>*{border-bottom:0}
 #results .tag.low{background:#f3e6dd;color:#794126}#results .tag.moderate{background:#f3efd9;color:#695818}
 .crop-overview{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
 .crop-overview>div{grid-column:2}.crop-overview>div:only-child{grid-column:1/-1}
+.crop-alerts{margin-top:12px;padding:9px 12px;border-left:3px solid #a8793b;background:#faf4e9;color:#654722;border-radius:4px}
+.crop-alerts h3{font-size:.9rem;letter-spacing:0}.crop-alerts ul{margin:4px 0 0;padding-left:18px;font-size:.82rem;line-height:1.5}
 figure{margin:0}figcaption{font-size:.7rem;color:var(--muted);margin-top:3px;max-width:36ch}
 .crop-photo img,.threat-photo img{max-width:100%;height:auto;max-height:180px;border-radius:8px;object-fit:cover}
 .crop-photo img{height:150px;width:206px}.threat-photo img{width:auto;max-height:100px}

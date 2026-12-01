@@ -45,13 +45,15 @@
       <p id="soil-status" class="small" role="status">PDF or clear soil-report image, up to 8 MB.</p>
       <div class="fields four">
         <label>Soil pH<input name="ph" type="number" min="0" max="14" step="any" placeholder="e.g. 6.5" required></label>
-        <label>Nitrogen (N)<input name="n" type="number" min="0" max="100000" step="any" required></label>
-        <label>Phosphorus (P)<input name="p" type="number" min="0" max="100000" step="any" required></label>
-        <label>Potassium (K)<input name="k" type="number" min="0" max="100000" step="any" required></label>
+        <div class="soil-reading"><label>Nitrogen (N)<input name="n" type="number" min="0" max="100000" step="any"></label></div>
+        <div class="soil-reading"><label>Phosphorus (P)<input name="p" type="number" min="0" max="100000" step="any"></label></div>
+        <div class="soil-reading"><label>Potassium (K)<input name="k" type="number" min="0" max="100000" step="any"></label></div>
       </div>
-      <div class="unit-row">
-        <label>Nutrient reporting units<select name="nutrient_unit"><option value="kg_ha">Available elemental N, P and K (kg/ha)</option><option value="other">Other or unknown units</option></select></label>
-      </div>
+      <p class="small">Choose the unit printed on your report for each reading. The nutrient screen uses available elemental N, P and K in kg/ha.</p>
+      <p class="small">Leave an unavailable nutrient blank. The plan will explain which soil checks are incomplete.</p>
+      <details class="details"><summary>Additional Soil Parameters (Optional)</summary><div id="optional-soil" class="fields three"></div></details>
+      <details class="details"><summary>Micronutrients (Optional)</summary><div id="micro-soil" class="fields three"></div></details>
+      <section id="soil-review" class="details soil-review" aria-labelledby="soil-review-title" hidden></section>
     </fieldset>
     <fieldset>
       <legend>Growing conditions</legend>
@@ -59,9 +61,10 @@
         <label>Irrigation<select name="irrigation" required><option value="">Choose water access</option><option>Rainfed</option><option>Partially irrigated</option><option>Irrigated</option></select></label>
         <label>Soil type<select name="soil_type"><option>Unknown</option><option>Sandy</option><option>Loamy</option><option>Clay</option><option>Red</option><option>Black</option><option>Alluvial</option><option>Laterite</option></select></label>
         <label>Previous crop (optional)<input name="previous_crop" maxlength="100"></label>
+        <label>Available water reserve and supplemental supply (optional, mm for the crop cycle)<input name="available_water_mm" type="number" min="0" max="10000" step="any" placeholder="Leave blank if unknown"></label>
       </div>
     </fieldset>
-    <button type="submit">Compare crops <span aria-hidden="true">→</span></button>
+    <button id="compare-crops" type="submit">Compare crops <span aria-hidden="true">→</span></button>
     <p id="request-status" role="status"></p>
   </form>
   </section>

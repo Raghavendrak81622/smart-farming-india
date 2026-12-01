@@ -32,7 +32,7 @@ class Budget(BaseModel):
 class SavePlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: UUID
-    budgets: dict[str, Budget] = Field(default_factory=dict, max_length=5)
+    budgets: dict[str, Budget] = Field(default_factory=dict, max_length=10)
 
 
 def register_draft(snapshot):

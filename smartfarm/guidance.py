@@ -1,4 +1,5 @@
 """Crop watchlists and treatment references. No local outbreak model is implied."""
+from smartfarm.knowledge import practices, source_url
 
 RICE = "https://niphm.gov.in/IPMPackages/Rice.pdf"
 MAIZE = "https://www.ppqs.gov.in/sites/default/files/faw_do.pdf"
@@ -65,6 +66,15 @@ FIELD_DETAILS = {
 
 
 def guidance(crop):
+    curated = practices(crop)
+    if crop not in WATCH and curated:
+        reference = source_url(curated.get("watch_source_id", curated["source_id"]))
+        return {
+            "watchlist": [{**threat, "source": reference} for threat in curated["watchlist"]],
+            "threat_evidence": "Common documented crop threats. Check field symptoms and consult the local KVK for regional diagnosis.",
+            "label_reference": None,
+            "safety": "Insufficient data for a current registered crop–pest chemical label. Ask your agricultural officer to verify the product, formulation, dose and harvest/re-entry intervals before application.",
+        }
     threats = []
     for name, kind, signs, ipm, source in WATCH[crop]:
         stage, conditions, monitoring, image = FIELD_DETAILS[name]

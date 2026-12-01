@@ -8,6 +8,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from smartfarm.acquisition import source_path
 from smartfarm.catalog import CROPS, location_key
 from smartfarm.climate import prepare_climate
 
@@ -16,9 +17,17 @@ WORK = ROOT / "cache"
 SOURCES = ROOT / "sources"
 CORE = ["ph", "temperature", "humidity"]
 NUTRIENTS = ["n", "p", "k"]
+RECOMMENDATION_SOURCES = ("ecocrop", "district_climate", "district_crosswalk", "agricultural_statistics")
 
 
 def prepare():
+    missing_files = [f"sources/{name}" for name in ("pins.csv", "production.csv") if not (SOURCES / name).is_file()]
+    if missing_files:
+        raise FileNotFoundError("Missing required source files: " + ", ".join(missing_files) + ". See README.md.")
+    missing_sources = [name for name in RECOMMENDATION_SOURCES if source_path(name) is None]
+    if missing_sources:
+        raise FileNotFoundError("Download the required evidence sources in README.md: " + ", ".join(missing_sources))
+
     WORK.mkdir(exist_ok=True)
     temp = WORK / "lookup.building"
     temp.unlink(missing_ok=True)
@@ -61,10 +70,17 @@ def prepare():
                          ["crop", "state", "district", "Market", "Commodity", "Variety", "Grade", "date", "price"]]
 
     bulletin = ROOT / "9ef84268-d588-465a-a308-a864a43d0070.csv"
-    batches = [prices(pd.read_csv(bulletin), "%d/%m/%Y")]
-    with zipfile.ZipFile(ROOT / "archive (1).zip") as archive, archive.open("csv/2026.csv") as recent:
-        batches.extend(prices(chunk, "%Y-%m-%d") for chunk in pd.read_csv(recent, chunksize=100_000))
-    quotes = pd.concat(batches, ignore_index=True).drop_duplicates()
+    market_archive = ROOT / "archive (1).zip"
+    batches = []
+    if bulletin.is_file():
+        batches.append(prices(pd.read_csv(bulletin), "%d/%m/%Y"))
+    if market_archive.is_file():
+        with zipfile.ZipFile(market_archive) as archive, archive.open("csv/2026.csv") as recent:
+            batches.extend(prices(chunk, "%Y-%m-%d") for chunk in pd.read_csv(recent, chunksize=100_000))
+    if batches:
+        quotes = pd.concat(batches, ignore_index=True).drop_duplicates()
+    else:
+        quotes = pd.DataFrame(columns=["crop", "state", "district", "Market", "Commodity", "Variety", "Grade", "date", "price"])
     quotes["unit"] = None
     quotes["source"] = None
     verified = SOURCES / "verified_prices.csv"
@@ -89,13 +105,16 @@ def prepare():
         db.execute("CREATE INDEX pins_lookup ON pins(pin)")
         db.execute("CREATE INDEX yield_lookup ON yields(state,season,crop,district,year)")
         db.execute("CREATE INDEX quotes_lookup ON quotes(crop,state,district,date)")
+    from smartfarm.data_pipeline import rebuild_extended_tables
+    integration = rebuild_extended_tables(database=temp)
     temp.replace(WORK / "evidence.sqlite")
     prepare_climate(ROOT, WORK)
-    try:
-        scores, holdout_size = validate_legacy_classifiers()
-    except ImportError as error:
-        print(f"Legacy model audit skipped. Reinstall the pinned scikit-learn wheel to run it: {error}")
-        scores, holdout_size = {}, 0
+    scores, holdout_size = {}, 0
+    if (ROOT / "Crop_recommendation.csv").is_file():
+        try:
+            scores, holdout_size = validate_legacy_classifiers()
+        except ImportError as error:
+            print(f"Optional legacy model audit skipped: {error}")
 
     holdout_errors = []
     for _, series in annual.groupby(["state", "district", "crop", "season"]):
@@ -112,6 +131,7 @@ def prepare():
     }
     (WORK / "validation.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(json.dumps(audit, indent=2))
+    print(json.dumps(integration, indent=2))
 
 
 def validate_legacy_classifiers():

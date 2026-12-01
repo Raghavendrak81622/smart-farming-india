@@ -5,7 +5,7 @@ joblib==1.6.0
 fastapi==0.163.1
 uvicorn==0.54.0
 scipy==1.18.1
-pypdf
+pdfplumber==0.11.9
 pypdfium2
 Pillow
 winrt-Windows.Foundation; sys_platform == "win32"

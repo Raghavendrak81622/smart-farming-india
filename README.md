@@ -59,9 +59,7 @@ py -3.12 -m venv cache\benchmark-env
 
 The script writes the metrics, bar chart, heatmap and confusion matrix to `docs/`.
 
-## Evaluation of the expanded local recommendation engine
-
-This evaluation and the expanded data coverage below come from the local 34-crop build used in the project report. The application code on this branch is the earlier six-crop build. The benchmark script above runs separately with the expanded crop catalog included for label filtering.
+## Evaluation of the recommendation engine
 
 Fieldwise checks soil pH and texture, reported nutrients, season, water availability, crop rotation and regional compatibility across a **34-crop catalog**. Regional production can establish that a crop has been grown in the area. Production volume and yield do not boost its suitability rank. The engine excludes candidates with major conflicts and ranks the remaining crops by their compatibility checks, with no numerical suitability score. Climate data are used internally.
 
@@ -76,7 +74,7 @@ The recorded evaluation ran **30 synthetic farm profiles** through the normal re
 | Candidate entries excluded for a major agronomic conflict | 111 |
 | Returned top-five entries with a direct pH, soil or water conflict under the implemented rules | 0 |
 
-The independent examples included wheat in Ludhiana, pearl millet in Jaipur and soybean in Dhar. The results measure evidence coverage and rule behavior. Farm outcome accuracy remains unmeasured. The evaluation inputs are in `tests/validation_profiles.json`, with per-profile results in `docs/REAL_WORLD_VALIDATION.md`.
+The independent examples included wheat in Ludhiana, pearl millet in Jaipur and soybean in Dhar. The results measure evidence coverage and rule behavior. Farm outcome accuracy remains unmeasured. See the [evaluation inputs](tests/validation_profiles.json), [per-profile results](docs/REAL_WORLD_VALIDATION.md) and [recommendation methodology](docs/RECOMMENDATION_METHODOLOGY.md).
 
 ## Datasets used
 
@@ -93,7 +91,7 @@ The independent examples included wheat in Ludhiana, pearl millet in Jaipur and 
 | Commission for Agricultural Costs and Prices (CACP) benchmark | National crop and season cost rates from `Agricultural Statistics at a Glance 2024–25` | Provide a default paid cost and family labour benchmark where the crop and sale product match. |
 | `Crop_recommendation.csv` | 2,200 rows and 22 crop labels | Offline classifier benchmarks. The recommendation engine does not load these models. |
 
-The expanded project's source register is `sources/datasets.json`. The generated coverage counts are in `data/processed/integration_report.json`. The duplicate crop CSV in `archive (2).zip` and the PlantVillage image archive in `archive.zip` are excluded from crop recommendations.
+See the [source register](sources/datasets.json) and [data inventory](docs/DATA_SOURCES.md). Preparation writes the coverage counts to `data/processed/integration_report.json`. The duplicate crop CSV in `archive (2).zip` and the PlantVillage image archive in `archive.zip` are excluded from crop recommendations.
 
 ## Harvest and profit estimates
 
@@ -103,17 +101,30 @@ The app multiplies harvest in quintals by the selling price per quintal, then su
 
 ## Run on Windows 11
 
-These steps apply to the application on this branch. If the evidence cache is already prepared, run `.\Start-Farming.ps1` and open [Fieldwise](http://127.0.0.1:8000/).
+If the evidence cache is already prepared for the 34-crop version, run `.\Start-Farming.ps1` and open [Fieldwise](http://127.0.0.1:8000/).
 
-For a fresh setup, place `Crop_recommendation.csv`, `archive (1).zip` and the mandi bulletin CSV listed above in the project root. Place the [postal directory mirror](https://raw.githubusercontent.com/dropdevrahul/pincodes-india/master/pincode.csv) at `sources/pins.csv` and the [production data mirror](https://raw.githubusercontent.com/Ankush-Manhas840/crop-yield-prediction/master/data/crop_production.csv) at `sources/production.csv`. Add the local IMD grids to the root if available. Then run:
+For a fresh setup, save the [postal directory mirror](https://raw.githubusercontent.com/dropdevrahul/pincodes-india/master/pincode.csv) as `sources/pins.csv` and the [production data mirror](https://raw.githubusercontent.com/Ankush-Manhas840/crop-yield-prediction/master/data/crop_production.csv) as `sources/production.csv`. Run the download command below to obtain the four additional agronomic sources, then prepare the evidence cache:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\download_datasets.py --source ecocrop --source district_climate --source district_crosswalk --source agricultural_statistics
 .\Start-Farming.ps1 prepare
 .\Start-Farming.ps1
 ```
 
+IMD rainfall grids, the mandi archive and bulletin, and `Crop_recommendation.csv` are optional for running the app. Place them in the project root if available. Without market quotes, enter your own selling price. Supply the crop CSV to reproduce the classifier benchmark.
+
 Run `prepare` with the service stopped. The application accepts manual soil readings and can extract values from PDFs or images for farmer review. Scans and images require an installed Windows OCR language. The application caps uploads at 8 MB and evaluates the first three pages of a PDF. Saved farm plans are stored on the device in `data/fieldwise-plans.sqlite`.
 
 To enable automatic pricing, supply `sources/verified_prices.csv` with columns `State,District,Market,Commodity,Variety,Grade,Arrival_Date,Modal_Price,unit,source`. Use `YYYY-MM-DD` dates, `INR/quintal` units and a government report URL. Quotes older than 30 days require a manual selling price.
+
+### Run the regression tests
+
+After preparing the evidence cache, download the three references used by the recommendation spot checks and run the Python and JavaScript tests:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\download_datasets.py --source validation_pau_wheat --source validation_icar_jaipur --source validation_icar_dhar
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+node tests/test_finances.cjs
+```

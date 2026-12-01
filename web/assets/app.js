@@ -7,7 +7,7 @@ const districtSelect = form.elements.location_index;
 const fmt = new Intl.NumberFormat("en-IN",{maximumFractionDigits:2});
 const money = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
 const shortDate = new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"Asia/Kolkata"});
-const value = entry => entry == null ? "Unavailable" : fmt.format(entry);
+const value = entry => entry == null ? "Insufficient data" : fmt.format(entry);
 const date = entry => shortDate.format(new Date(entry + "T00:00:00+05:30"));
 
 function el(tag, content, css) {
@@ -71,7 +71,7 @@ const costNames = {land:"Land preparation",seed:"Seed",fertilizer:"Fertilizer",p
   labour:"Labour",machinery:"Machinery",harvest:"Harvesting",transport:"Transport",other:"Other expenses"};
 const scenarioNames = {conservative:"Conservative",average:"Average",optimistic:"Optimistic"};
 const credits = fetch("/assets/photos/credits.json").then(r=>r.ok?r.json():{}).catch(()=>({}));
-const currency = amount => amount == null ? "Unavailable" : money.format(amount);
+const currency = amount => amount == null ? "Insufficient data" : money.format(amount);
 let plan;
 let budgets = {};
 
@@ -92,21 +92,52 @@ function description(name, words) {
   return el("p",[el("strong",name+" "),words],"small");
 }
 
-function cropGuide(crop, season) {
+function soilAnalysis(plan) {
+  const organicCarbon = plan.crops.map(crop=>crop.suitability.checks?.oc)
+    .find(check=>check?.status === "Review" || check?.status === "Supported");
+  return [description("Soil test",plan.soil_note),
+    ...(organicCarbon ? [note(organicCarbon.explanation)] : [])];
+}
+
+function cropAlerts(crop) {
+  const {checks, cautions} = crop.suitability;
+  if (!checks) {
+    // Older saved plans store field warnings as text instead of check results.
+    return (cautions || []).filter(words=>/^(The soil pH|Sandy soil|Check field drainage|The stated water supply|Check that water|The same crop)/.test(words));
+  }
+  const shownInSummary = ["n","p","k","oc","ph","soil_type","season","water"];
+  return Object.entries(checks)
+    .filter(([key, check])=>!shownInSummary.includes(key) &&
+      (check.status === "Conflict" || (check.status === "Review" && ["rotation","horizon"].includes(key))))
+    .map(([, check])=>check.explanation);
+}
+
+function cropReasons(crop) {
+  const {checks, reasons, soil, season} = crop.suitability;
+  const explained = [soil,season,crop.guide.water];
+  return reasons.filter(reason=>{
+    if (explained.some(summary=>summary?.includes(reason))) return false;
+    if (reason.startsWith("Low available nitrogen")) return true;
+    return !["n","p","k","oc"].some(key=>checks?.[key]?.explanation === reason);
+  });
+}
+
+function cropGuide(crop) {
   const g = crop.guide;
   const calendar = crop.suitability?.calendar;
+  const waterPrefix = g.water + " ";
+  const irrigation = crop.suitability && g.irrigation.startsWith(waterPrefix)
+    ? g.irrigation.slice(waterPrefix.length) : g.irrigation;
   return disclosure("Cultivation guide",[
-    note("Reference methods and varieties. Confirm the package for your district and planting system before buying inputs."),
-    ...(season ? [description("Sowing window",crop.suitability.season)] : []),
+    note(g.scope || "Reference methods and varieties. Confirm the package for your district and planting system before buying inputs."),
     ...(calendar ? [description("State reference sowing window",calendar.sowing),
       description("State reference harvesting window",calendar.harvest),
       el("p",[source("ICAR crop calendar",calendar.source)],"small")] : []),
     description("Land preparation",g.land),description("Seed per acre",g.seed),
     description("Sowing and spacing",g.sow),
     description("Fertilizer","Use your Soil Health Card and the local variety package to set fertilizer quantities. The screening result does not prescribe rates."),
-    description("Irrigation",g.irrigation),description("Duration",g.duration),
+    description("Irrigation",irrigation),description("Duration",g.duration),
     description("Harvest",g.harvest),
-    ...(crop.suitability?.cautions || []).map(words=>description("Precaution",words)),
     el("p",[source("Cultivation reference",g.source),...(g.soil_source?[" · ",source("Soil reference",g.soil_source)]:[])],"small")
   ]);
 }
@@ -143,7 +174,7 @@ function estimate(crop, budget = {}) {
   const subtotal = entries.length ? entries.reduce((total,v)=>total+v,0) : null;
   const cost = budget.total ?? (budget.use_items && subtotal != null ? subtotal : crop.estimated_cost);
   const scenarios = Object.entries(crop.yield.scenarios).map(([key,harvest])=>{
-    const revenue = crop.price_calculation_available && price != null ? price*harvest.quintals : null;
+    const revenue = crop.price_calculation_available && price != null && harvest.quintals != null ? price*harvest.quintals : null;
     return {key, ...harvest, revenue, profit: revenue != null && cost != null ? revenue-cost : null};
   });
   return {price, defaultPrice, cost, subtotal, scenarios};
@@ -164,12 +195,18 @@ function comparison(plan, target) {
     metric("Suitability",c=>c.suitability.category),
     metric("Crop duration",c=>c.guide.duration),
     metric("Water needs",c=>c.guide.water),
-    metric("Average harvest",c=>value(c.yield.scenarios.average.quintals)+" q"),
+    metric("Average harvest",c=>c.yield.scenarios.average.quintals == null ? "Insufficient data" : value(c.yield.scenarios.average.quintals)+" q"),
     metric("Seed cost",(_,b)=>currency(b.items?.seed)),
     metric("Cultivation cost",(_,__,e)=>currency(e.cost)),
     metric("Average revenue",(_,__,e)=>currency(e.scenarios[1].revenue)),
     metric("Average profit",(_,__,e)=>currency(e.scenarios[1].profit)),
-    metric("Main risks",c=>c.suitability.cautions[0] || c.watchlist[0]?.name || "Confirm field conditions"),
+    metric("Main risks",c=>{
+      const checks = c.suitability.checks;
+      if (["Review","Conflict","Unknown"].includes(checks?.water?.status)) return "Water supply";
+      if (["Review","Conflict"].includes(checks?.ph?.status)) return "Soil pH";
+      if (["Review","Conflict"].includes(checks?.soil_type?.status)) return "Soil and drainage";
+      return c.watchlist[0]?.name || "None listed";
+    }),
   ]));
 }
 function finances(crop, refreshComparison) {
@@ -186,11 +223,12 @@ function finances(crop, refreshComparison) {
   };
   const parts = [el("h3","Harvest, expenses and returns"),
     note(crop.yield.scope+" records · "+crop.yield.years.join(", ")+" · "+crop.yield.basis),
+    ...(crop.yield.limitation ? [note(crop.yield.limitation)] : []),
     note("Scenarios use the lowest, average and highest observed annual yields. Price and expenses are held constant across all three."),
     note(marketText(crop.market)),
     ...(crop.market?.source ? [el("p",[source("Official market report",crop.market.source)],"small")] : [])];
   const harvest = crop.yield.scenarios;
-  const chart = el("div",Object.entries(harvest).map(([key,row])=>{
+  const chart = el("div",Object.entries(harvest).filter(([,row])=>row.quintals!=null).map(([key,row])=>{
     const meter = el("meter");
     Object.assign(meter,{min:0,max:harvest.optimistic.quintals,value:row.quintals});
     meter.setAttribute("aria-label",scenarioNames[key]+" estimated harvest");
@@ -204,7 +242,7 @@ function finances(crop, refreshComparison) {
       amountField("Total costs for your land (₹)",budget.total,1e9,v=>{budget.total=v;repaint()},"Optional override")
     ],"fields two finance-fields"));
     if (priceHint == null) parts.push(note("Enter a confirmed selling price. Unverified or older quotes are excluded from calculations."));
-  } else parts.push(note("Revenue is unavailable until the production and selling price use the same rice product basis."));
+  } else parts.push(note("Insufficient data for revenue. A verified harvest quantity and matching sale product are needed."));
   const use = el("input");
   use.type="checkbox"; use.checked=budget.use_items;
   use.addEventListener("change",()=>{budget.use_items=use.checked;repaint()});
@@ -248,21 +286,26 @@ async function renderPlan(next) {
   const sections = [el("header",[summary],"page-title"),
     el("section",[el("h2",next.location.district+", "+next.location.state),
       note(next.season+" · "+value(next.acres)+" acres · "+farm.irrigation+" · PIN "+farm.pin),
-      note("Soil "+farm.soil_type.toLowerCase()+" · pH "+value(farm.ph)+" · N "+value(farm.n)+" · P "+value(farm.p)+" · K "+value(farm.k)),
-      note(next.soil_note),save,saveStatus],"card farm-summary")];
-  if (!next.crops.length) sections.push(el("section",[el("h2","Crop recommendations"),note("There is too little matching crop evidence for this region and season.")],"card"));
+      note("Soil "+farm.soil_type.toLowerCase()+" · pH "+value(farm.ph)+" · "+["n","p","k"].map(key=>{
+        const unit=farm.nutrient_units ? farm.nutrient_units[key] : farm.nutrient_unit==="kg_ha" ? "kg/ha" : null;
+        return key.toUpperCase()+" "+value(farm[key])+(unit && unit!=="other" ? " "+unit : " (unit unknown)");
+      }).join(" · ")),
+      ...soilAnalysis(next),save,saveStatus],"card farm-summary")];
+  if (!next.crops.length) sections.push(el("section",[el("h2","Crop recommendations"),note("No supported crops passed the available field checks. Review soil, water access and the local crop package with your KVK.")],"card"));
   else {
-    sections.push(el("header",[el("h2","Recommended crops"),note("Suitability considers local season records, your soil and your water access. A Low rating means check the identified constraints before planting.")]));
+    sections.push(el("header",[el("h2","Recommended crops")]));
     for (const crop of next.crops) {
       const s=crop.suitability;
+      const alerts = cropAlerts(crop);
       sections.push(el("article",[
         el("div",[...photo(crop.crop,crop.name,media,true),el("div",[
           el("div",[el("h2",crop.name),el("span",s.category+" suitability","tag "+s.category.toLowerCase())],"summary"),
-          ...s.reasons.map(note),...s.cautions.map(words=>description("Check",words)),
+          ...cropReasons(crop).map(note),
           description("Soil",s.soil),description("Season",s.season),
-          description("Water",crop.guide.water),description("Duration",crop.guide.duration)
+          description("Water",crop.guide.water),description("Duration",crop.guide.duration),
+          ...(alerts.length ? [el("div",[el("h3","Before planting"),el("ul",alerts.map(words=>el("li",words)))],"crop-alerts")] : [])
         ])],"crop-overview"),
-        cropGuide(crop,next.season),protection(crop,media),finances(crop,refresh)
+        cropGuide(crop),protection(crop,media),finances(crop,refresh)
       ],"card"));
     }
     sections.push(compare);
@@ -271,25 +314,194 @@ async function renderPlan(next) {
 }
 
 const upload = document.querySelector("#soil-upload");
-upload.addEventListener("change",async ()=>{
-  if (!upload.files.length)return;
+const soilStatus = document.querySelector("#soil-status");
+const soilReview = document.querySelector("#soil-review");
+const compareButton = document.querySelector("#compare-crops");
+const optionalSoil = document.querySelector("#optional-soil");
+const microSoil = document.querySelector("#micro-soil");
+const massUnits = ["kg/ha","mg/kg","ppm","%"];
+const soilFields = [
+  ["ph","Soil pH",[]], ["n","Nitrogen (N)",massUnits], ["p","Phosphorus (P)",massUnits], ["k","Potassium (K)",massUnits],
+  ["ec","Electrical conductivity (EC)",["dS/m","mS/cm"]], ["oc","Organic carbon (OC)",massUnits],
+  ["s","Sulphur (S)",massUnits], ["ca","Calcium (Ca)",[...massUnits,"cmol(+)/kg","meq/100g"]],
+  ["mg","Magnesium (Mg)",[...massUnits,"cmol(+)/kg","meq/100g"]], ["cec","Cation exchange capacity (CEC)",["cmol(+)/kg","meq/100g"]],
+  ["zn","Zinc (Zn)",massUnits], ["fe","Iron (Fe)",massUnits], ["mn","Manganese (Mn)",massUnits],
+  ["cu","Copper (Cu)",massUnits], ["b","Boron (B)",massUnits], ["mo","Molybdenum (Mo)",massUnits],
+];
+const coreNutrients = ["n","p","k"];
+const soilControls = new Map();
+const excludedNutrients = new Set();
+let reportVersion = 0;
+let importingSoil = false;
+let submittingPlan = false;
+let soilPreview = null;
+
+function soilUnit(label, units) {
+  const select = el("select");
+  select.setAttribute("aria-label",label+" unit");
+  select.add(new Option("Choose unit",""));
+  for (const unit of units) select.add(new Option(unit,unit));
+  select.add(new Option("Unknown","unknown"));
+  return select;
+}
+
+for (const [index,[key,label,units]] of soilFields.entries()) {
+  const field = form.elements[key] || el("input");
+  const unit = units.length ? soilUnit(label,units) : null;
+  if (index >= 4) {
+    Object.assign(field,{type:"number",min:0,max:100000,step:"any"});
+    const group = el("div",[el("label",[label,field]),unit],"soil-reading");
+    (index < 10 ? optionalSoil : microSoil).append(group);
+  } else if (unit) {
+    field.closest(".soil-reading").append(unit);
+  }
+  soilControls.set(key,{field,unit});
+}
+
+function syncSoilForm() {
+  const reviewing = soilPreview !== null;
+  compareButton.disabled = importingSoil || reviewing || submittingPlan;
+  upload.disabled = submittingPlan;
+  for (const {field,unit} of soilControls.values()) {
+    field.readOnly = reviewing;
+    if (unit) unit.disabled = reviewing;
+  }
+}
+
+function reportFeedback(message, isError=false) {
+  soilStatus.textContent = message;
+  soilStatus.classList.toggle("error",isError);
+}
+
+function closeSoilReview(restore) {
+  if (soilPreview && restore) {
+    for (const [key,original] of soilPreview) {
+      const {field,unit} = soilControls.get(key);
+      field.value = original.value;
+      if (unit) unit.value = original.unit;
+    }
+  }
+  soilPreview = null;
+  soilReview.replaceChildren();
+  soilReview.hidden = true;
+}
+
+function reviewSoilReport(readings) {
+  const heading = el("h3","Review extracted soil data");
+  heading.id = "soil-review-title";
+  const rows = [];
+  soilPreview = new Map();
+  for (const [key,label,units] of soilFields) {
+    const reading = readings[key];
+    if (!reading) continue;
+    const control = soilControls.get(key);
+    soilPreview.set(key,{value:control.field.value,unit:control.unit?.value});
+    const field = el("input");
+    Object.assign(field,{type:"number",min:0,max:control.field.max,step:"any",value:reading.value ?? ""});
+    const unit = units.length ? soilUnit(label,units) : null;
+    const unitSupported = units.includes(reading.unit);
+    if (unit) unit.value = unitSupported ? reading.unit : "";
+    control.field.value = field.value;
+    if (control.unit) control.unit.value = unit.value;
+    const row = el("div",[el("label",[label,field])],"soil-review-row");
+    if (unit) row.append(el("label",["Unit",unit]));
+    const warning = reading.warning || (unit && !unitSupported ? "Select the unit shown on the report." : "");
+    if (warning) row.append(el("p",warning,"small soil-warning"));
+    let exclude = null;
+    if (reading.screening_excluded && coreNutrients.includes(key)) {
+      exclude = el("input");
+      Object.assign(exclude,{type:"checkbox",checked:true});
+      row.append(el("label",[exclude,"Exclude this reading from nutrient screening"],"choice soil-warning"));
+    }
+    rows.push({key,field,unit,row,exclude});
+  }
+  const confirm = el("button","Confirm Soil Data");
+  confirm.type = "button";
+  const cancel = el("button","Use manual entry","quote-button");
+  cancel.type = "button";
+  const reviewStatus = note("");
+  reviewStatus.setAttribute("role","status");
+  confirm.addEventListener("click",()=>{
+    for (const {field,unit} of rows) {
+      if (!field.reportValidity()) return;
+      if (field.value && unit && !unit.value) {
+        reviewStatus.textContent = "Choose the unit shown on the report, or choose Unknown.";
+        unit.focus();
+        return;
+      }
+    }
+    for (const {key,field,unit,exclude} of rows) {
+      const control = soilControls.get(key);
+      control.field.value = field.value;
+      if (control.unit) control.unit.value = field.value ? unit.value : "";
+      excludedNutrients.delete(key);
+      if (exclude?.checked && field.value) excludedNutrients.add(key);
+    }
+    closeSoilReview(false);
+    syncSoilForm();
+    reportFeedback("Soil data confirmed. Complete the remaining farm details before comparing crops.");
+    upload.focus();
+  });
+  cancel.addEventListener("click",()=>{
+    closeSoilReview(true);
+    upload.value = "";
+    syncSoilForm();
+    reportFeedback("Enter the soil readings manually.");
+    soilControls.get("ph").field.focus();
+  });
+  soilReview.replaceChildren(heading,note("Check the readings and units against your report before confirming."),
+    ...rows.map(entry=>entry.row),el("div",[confirm,cancel],"soil-actions"),reviewStatus);
+  soilReview.hidden = false;
+  const extracted = rows.filter(({field})=>field.value !== "").length;
+  const missing = soilFields.length - extracted;
+  reportFeedback(`Extracted ${extracted} of ${soilFields.length} soil readings. ${missing} could not be filled in. Review the values and units below.`);
+}
+
+async function handleSoilUpload() {
   const file = upload.files[0];
-  const feedback=document.querySelector("#soil-status");
-  if (file.size>8*1024*1024) {feedback.textContent="Choose a file under 8 MB.";return}
-  feedback.textContent="Reading the soil report…";
-  try{
-    const result=await api("/api/soil-report",file);
-    if(upload.files[0]!==file)return;
-    for(const [field,reading] of Object.entries(result.readings)) form.elements[field].value=reading;
-    form.elements.nutrient_unit.value="other";
-    feedback.textContent="Check the extracted readings and select the nutrient units from your report before submitting.";
-  }catch(error){if(upload.files[0]===file)feedback.textContent=error.message}
-});
+  if (!file) return;
+  const current = ++reportVersion;
+  closeSoilReview(true);
+  importingSoil = true;
+  syncSoilForm();
+  reportFeedback("Reading the soil report…");
+  try {
+    if (file.size > 8*1024*1024) throw Error("The report exceeds the 8 MB upload limit.");
+    const {readings} = await api("/api/soil-report",file);
+    if (current !== reportVersion) return;
+    if (!readings || !soilFields.some(([key])=>readings[key] && typeof readings[key] === "object")) {
+      throw Error("The app received an unreadable extraction result. Restart Fieldwise and try again.");
+    }
+    reviewSoilReport(readings);
+  } catch (error) {
+    if (current !== reportVersion) return;
+    reportFeedback(error.message,true);
+    upload.value = "";
+  } finally {
+    if (current === reportVersion) {
+      importingSoil = false;
+      syncSoilForm();
+    }
+  }
+}
+upload.addEventListener("change",handleSoilUpload);
+
+function soilPayload() {
+  const measuredUnit = unit => unit.value && unit.value !== "unknown" ? unit.value : null;
+  const nutrient_units = Object.fromEntries(coreNutrients.map(key=>[key,measuredUnit(soilControls.get(key).unit)]));
+  const additional_soil = {};
+  for (const [key] of soilFields.slice(4)) {
+    const {field,unit} = soilControls.get(key);
+    if (field.value) additional_soil[key] = {value:Number(field.value),unit:measuredUnit(unit)};
+  }
+  return {nutrient_units,additional_soil,screening_excluded:[...excludedNutrients]};
+}
 
 form.addEventListener("submit",async event=>{
   event.preventDefault();
-  const button=form.querySelector("button");
-  button.disabled=true;
+  if (importingSoil || soilPreview || submittingPlan) return;
+  submittingPlan=true;
+  syncSoilForm();
   status.textContent="Checking your farm details…";
   status.classList.remove("error");
   try {
@@ -300,12 +512,22 @@ form.addEventListener("submit",async event=>{
       districtSelect.focus();status.textContent="Choose your district, then compare crops.";return;
     }
     const values=Object.fromEntries(new FormData(form));
-    for(const name of ["acres","ph","n","p","k","location_index"]) values[name]=Number(values[name]);
+    for(const name of ["acres","ph","location_index"]) values[name]=Number(values[name]);
+    values.available_water_mm = values.available_water_mm === "" ? null : Number(values.available_water_mm);
+    for(const name of coreNutrients) {
+      values[name] = values[name] === "" ? null : Number(values[name]);
+      const {unit} = soilControls.get(name);
+      if (values[name] !== null && !unit.value) {
+        unit.focus();
+        throw Error("Choose a reporting unit for "+name.toUpperCase()+", or choose Unknown.");
+      }
+    }
+    Object.assign(values,soilPayload());
     await renderPlan(await api("/api/recommend",values));
     status.textContent="";
     location.hash="results";
   } catch(error) {status.classList.add("error");status.textContent=error.message}
-  finally {button.disabled=false}
+  finally {submittingPlan=false;syncSoilForm()}
 });
 
 async function savedPage(view) {
