@@ -15,8 +15,10 @@ from statistics import mean, median
 from smartfarm.catalog import ACRE_TO_HA, CROPS, COST_SOURCE, YIELD_SOURCE, location_key
 from smartfarm.guidance import guidance
 from smartfarm.weather import IST
-from smartfarm.agronomy import SEASONS, assess, nutrient_summary, public_guide
+from smartfarm.agronomy import SEASONS, assess, nutrient_summary, public_guide, rank_crops
 from smartfarm.climate import seasonal_rain
+from smartfarm.evidence import growing_evidence, regional_environment, missing_yield
+from smartfarm.knowledge import metadata, crop_windows
 from smartfarm.soil_report import import_report
 from smartfarm.plans import register_draft, router as plans_router
 
@@ -26,6 +28,16 @@ app = FastAPI(title="Fieldwise", docs_url=None, redoc_url=None)
 app.include_router(plans_router)
 app.add_api_route("/api/soil-report", import_report, methods=["POST"])
 
+SoilUnit = Literal["kg/ha", "mg/kg", "ppm", "%", "dS/m", "mS/cm", "cmol(+)/kg", "meq/100g", "pH"]
+Nutrient = Literal["n", "p", "k"]
+OptionalSoil = Literal["ec", "oc", "s", "ca", "mg", "cec", "zn", "fe", "mn", "cu", "b", "mo"]
+
+
+class SoilMeasurement(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    value: float = Field(ge=0, le=100000)
+    unit: SoilUnit | None = None
+
 
 class Farm(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid", allow_inf_nan=False)
@@ -33,14 +45,18 @@ class Farm(BaseModel):
     location_index: int = Field(default=0, ge=0, le=100)
     acres: float = Field(gt=0, le=10000)
     ph: float = Field(ge=0, le=14)
-    n: float = Field(ge=0, le=100000)
-    p: float = Field(ge=0, le=100000)
-    k: float = Field(ge=0, le=100000)
+    n: float | None = Field(default=None, ge=0, le=100000)
+    p: float | None = Field(default=None, ge=0, le=100000)
+    k: float | None = Field(default=None, ge=0, le=100000)
     season: Literal["Kharif", "Rabi", "Zaid"]
     irrigation: Literal["Rainfed", "Partially irrigated", "Irrigated"]
     soil_type: Literal["Unknown", "Sandy", "Loamy", "Clay", "Red", "Black", "Alluvial", "Laterite"] = "Unknown"
     nutrient_unit: Literal["kg_ha", "other"] = "kg_ha"
+    nutrient_units: dict[Nutrient, SoilUnit | None] | None = None
+    screening_excluded: set[Nutrient] = Field(default_factory=set)
+    additional_soil: dict[OptionalSoil, SoilMeasurement] = Field(default_factory=dict)
     previous_crop: str = Field(default="", max_length=100)
+    available_water_mm: float | None = Field(default=None, ge=0, le=10000)
 
 
 def connect():
@@ -85,8 +101,9 @@ def historical_yield(db, state, district, crop, season, hectares):
     scenarios = {}
     for name, rate in zip(("conservative", "average", "optimistic"), (rates[0], mean(rates), rates[-1])):
         scenarios[name] = {"quintals_per_acre": rate * ACRE_TO_HA * 10, "quintals": rate * hectares * 10}
-    return {"scenarios": scenarios, "scope": scope, "years": sorted(row["year"] for row in rows),
-            "source": YIELD_SOURCE, "basis": "Reported rice; paddy or milled basis unknown" if crop == "rice" else "Reported whole grain"}
+    return {"available": True, "scenarios": scenarios, "scope": scope, "years": sorted(row["year"] for row in rows),
+            "source": YIELD_SOURCE, "basis": "Reported rice; paddy or milled basis unknown" if crop == "rice" else "Reported whole grain",
+            "limitation": "Historical crop-season averages combine varieties and irrigation systems. They are a regional harvest baseline. Field-specific soil and water effects on yield are unvalidated."}
 
 
 def market_quote(db, state, district, crop, as_of):
@@ -148,17 +165,34 @@ def recommend(farm: Farm):
     climate_mm = seasonal_rain(STORE, place["lat"], place["lon"], farm.season)
     low, nutrients = nutrient_summary(farm)
     crops = []
+    excluded = []
     with closing(connect()) as db:
+        environment = regional_environment(db, state, district, farm.season)
         for crop, (name, _, _, cost_season, cost_rate) in CROPS.items():
-            production = historical_yield(db, state, district, crop, season, hectares)
-            if not production:
+            evidence = growing_evidence(db, state, district, crop, season)
+            if not evidence:
                 continue
+            production = historical_yield(db, state, district, crop, season, hectares)
+            record = metadata()[crop]
+            if not production and not record["perennial"] and crop_windows(state, crop, farm.season):
+                production = historical_yield(db, state, district, crop, "whole year", hectares)
+                if production:
+                    production["limitation"] += " The source reports annual production, without separation by the selected sowing season."
+            # A new orchard cannot inherit the output of established commercial orchards.
+            if record["perennial"] or not record["mass_yield_supported"]:
+                production = None
+            if not production:
+                production = missing_yield(crop, evidence["scope"])
+            production["basis"] = record["harvest_basis"]
             price = market_quote(db, state, district, crop, now.date().isoformat())
-            # The source calls this crop rice. Its paddy vs. milled basis is not confirmed.
-            compatible = crop != "rice"
-            cost = production["scenarios"]["average"]["quintals"] * cost_rate if compatible and season == cost_season.casefold() else None
-            profile = public_guide(crop)
-            suitability = assess(crop, farm, production, climate_mm, low, state)
+            compatible = record["financial_basis_supported"] and production["scenarios"]["average"]["quintals"] is not None
+            cost = production["scenarios"]["average"]["quintals"] * cost_rate if compatible and cost_rate and (cost_season == "All" or season == cost_season.casefold()) else None
+            suitability = assess(crop, farm, evidence, climate_mm, low, state, district, environment)
+            if suitability["category"] == "Low":
+                excluded.append({"crop": crop, "name": name,
+                                 "reasons": [entry["explanation"] for entry in suitability["checks"].values() if entry["status"] == "Conflict"]})
+                continue
+            profile = public_guide(crop, farm, suitability)
             crops.append({
                 "crop": crop, "name": name, "suitability": suitability, "guide": profile, "yield": production,
                 "market": price, "estimated_cost": cost, "cost_rate": cost_rate if cost is not None else None,
@@ -166,15 +200,12 @@ def recommend(farm: Farm):
                 "price_calculation_available": compatible,
                 **guidance(crop),
             })
-    order = {"High": 0, "Moderate": 1, "Low": 2}
-    crops.sort(key=lambda crop: (order[crop["suitability"]["category"]],
-                                crop["yield"]["scope"] != "District", len(crop["suitability"]["cautions"]),
-                                -max(crop["yield"]["years"]), crop["name"]))
+    crops = rank_crops(crops)
     return register_draft({
         "location": {key: place[key] for key in ("state", "district")},
-        "farm": farm.model_dump(), "created_at": now.isoformat(timespec="seconds"),
+        "farm": farm.model_dump(mode="json"), "created_at": now.isoformat(timespec="seconds"),
         "season": farm.season, "acres": farm.acres, "hectares": hectares,
-        "soil_note": nutrients, "crops": crops[:5], "budgets": {},
+        "soil_note": nutrients, "crops": crops[:8], "budgets": {}, "excluded_crops": excluded,
     })
 
 

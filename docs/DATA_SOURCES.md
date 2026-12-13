@@ -1,0 +1,29 @@
+# Fieldwise data sources and quality review
+
+## Integrated, locally cached evidence
+
+Immutable source files are kept under `data/raw/<source-id>/`. Each folder has a `latest.json` pointer with URL, retrieval time, size and SHA-256. `sources/datasets.json` records publisher, format, licence statement and reference. `scripts/download_datasets.py` downloads registry entries. `scripts/inspect_datasets.py` validates formats, records tabular missing values and duplicates, and extracts reference text. `scripts/clean_datasets.py`, `scripts/build_crop_catalog.py`, and `scripts/validate_datasets.py` produce the processed evidence.
+
+| Source | Publisher and coverage | Local evidence | Quality and use |
+|---|---|---|---|
+| FAO EcoCrop, distributed by UKCEH OpenCLIM | Global species ecology. Original database was discontinued around 2015. | 2,568 species rows and a 53-variable dictionary. 34 selected Indian species are mapped to stable EcoPort identifiers. | Contains gaps across temperature, rainfall, pH, soils and cycles. The app retains missing limits as null. Ecological ranges guide broad screening, not local variety predictions. Distributor declares Open Government Licence. |
+| NASA POWER district seasonal climate derivative | Dataset by Priyanshu Priyank derived from NASA POWER. The transformation code and district crosswalk are also cached. | 83,220 district-year-season rows. Processed profile has 1,677 district/crop-season profiles across 559 districts. | Secondary derivative. Includes derived rainfall, temperature and humidity. District aggregation obscures within-district variation. Independent monthly NASA POWER spot checks cover Raichur, Ludhiana and Jaipur. CC BY 4.0 is declared for the derivative and MIT for code. |
+| Government of India crop production source already in project | Directorate of Economics and Statistics APY mirror used by Fieldwise. | 407,315 rows, 34 state labels, 740 districts, 1997–2022. 4,973 production cells are missing and no duplicate rows were detected. | Area and production units are taken from source schema. Used for historic crop-season harvest where there are sufficient recent matching records. Missing cells and absent crop/district series remain missing. No variety or irrigation split. |
+| PIN directory already in project | India Post directory mirror. | 157,126 post-office rows, 19,300 distinct supplied PINs. 12 exact duplicates and about 8,800 missing one or both coordinates. | Coordinates approximate a postal area. Records are normalized and grouped for PIN resolution. A PIN does not locate an individual field. |
+| ICAR and Government of India NIPHM IPM packages | Crop protection and monitoring publications for supported crops. | Crop-specific cached PDFs or HTML for cereals, pulses, oilseeds, commercial and horticultural crops. Coverage varies by crop. | Sources support common pest/disease identification and IPM guidance. Public availability does not grant redistribution rights. Chemical advice remains subject to current product registration and label verification. |
+| ICAR, agricultural universities, and crop research references | Crop practice, calendar, soil and local validation references. | Selected material for Ragi, cowpea, soybean, wheat, horticulture, jute, pulses, and regional validation. | Documents differ by state, variety, production system and publication year. They are scoped to the cases they describe. No generalization to every Indian district. |
+| FAO crop water reference | FAO water methods. | Source text cached locally. | General crop-water guidance is not a field-level irrigation schedule. |
+| CACP cultivation cost table 2.72 | Directorate of Economics and Statistics, Government of India, Agricultural Statistics at a Glance 2024–25. | Cached PDF. Validated rows form national, crop/season cost-rate benchmarks where matching evidence exists. | National historic A2+FL estimates. They do not represent a district quote or a particular farmer's actual expenses. |
+| Legacy `Crop_recommendation.csv` | Publisher and generation method cannot be verified from the file. | 2,200 rows, 22 labels, eight columns, no missing rows or exact duplicates. N/P/K, temperature, humidity, pH, rainfall and label. Units, dates, locations and sampling provenance absent. | Balanced labels and plausible values do not establish real field observations. Not used to fit field suitability or fertilizer limits. No ML model is used in the current recommendation path. |
+
+## Discovered sources not integrated into field decisions
+
+The registry includes optional or validation references that were inspected but not adopted where source content was unavailable, format validation failed, or no defensible transformation was available. Examples include a National Skill Development Corporation soybean PDF URL that returned a non-PDF response, selected unacquired validation links, and the disconnected Kaggle/GitHub-style crop CSV. See the full per-file audit in `data/processed/dataset_audit.json` and the exact acquisition registry in `sources/datasets.json`.
+
+SoilGrids can provide gridded soil covariates but cannot replace the farmer's laboratory report at field scale. FAOSTAT is useful for country-level production statistics but cannot substitute for district-season evidence. No such aggregates are silently used as local field measurements. Public source discovery alone is not treated as data integration.
+
+## Data counts
+
+The processed integration report records 34 crops, 2,568 EcoCrop source species, 271,605 district-crop-season-year production combinations, 25,763 regional crop-season combinations, 424 state/crop calendar windows, and 559 districts with climate profiles. Coverage is uneven. These are row/profile counts, not independent field experiments.
+
+For a concise current audit, regenerate `data/processed/dataset_audit.json` and `data/processed/integration_report.json` using the pipeline scripts after changing data inputs.

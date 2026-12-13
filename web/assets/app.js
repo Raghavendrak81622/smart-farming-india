@@ -10,8 +10,15 @@ const stepper = form.querySelector(".stepper");
 const stepButtons = [...stepper.querySelectorAll("button")];
 const backButton = form.querySelector("#step-back");
 const nextButton = form.querySelector("#step-next");
-const submitButton = form.querySelector('button[type="submit"]');
+const submitButton = form.querySelector("#compare-crops") || form.querySelector('button[type="submit"]');
 let currentStep = 0;
+let soilFormReady = false;
+
+function revealInvalidControl(control) {
+  const details = control?.closest("details");
+  if (details) details.open = true;
+}
+
 function showStep(index, focus=false) {
   currentStep=index;
   steps.forEach((section,i)=>section.hidden=i!==index);
@@ -26,11 +33,12 @@ function showStep(index, focus=false) {
   backButton.hidden=index===0;
   nextButton.hidden=index===steps.length-1;
   submitButton.hidden=index!==steps.length-1;
+  if (soilFormReady) syncSoilForm();
   if(focus)steps[index].querySelector('button,input:not([type="file"]),select')?.focus({preventScroll:true});
 }
 function validateStep(index) {
   const invalid=[...steps[index].querySelectorAll("input,select")].find(input=>!input.validity.valid);
-  if(invalid){showStep(index);invalid.reportValidity();return false}
+  if(invalid){showStep(index);revealInvalidControl(invalid);invalid.reportValidity();return false}
   return true;
 }
 function moveStep(index) {
@@ -42,7 +50,11 @@ backButton.addEventListener("click",()=>moveStep(currentStep-1));
 nextButton.addEventListener("click",()=>moveStep(currentStep+1));
 form.addEventListener("invalid",event=>{
   const first=[...form.querySelectorAll("input,select")].find(input=>!input.validity.valid);
-  if(event.target===first){const i=steps.findIndex(section=>section.contains(first));if(i>=0)showStep(i)}
+  if(event.target===first){
+    const i=steps.findIndex(section=>section.contains(first));
+    if(i>=0)showStep(i);
+    revealInvalidControl(first);
+  }
 },true);
 form.addEventListener("keydown",event=>{
   if(event.key==="Enter" && currentStep<steps.length-1 && event.target.matches('input:not([type="file"])')){
@@ -54,10 +66,11 @@ showStep(0);
 document.querySelector(".skip-link").addEventListener("click",event=>{
   event.preventDefault();document.querySelector("#content").focus();
 });
+
 const fmt = new Intl.NumberFormat("en-IN",{maximumFractionDigits:2});
 const money = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
 const shortDate = new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeZone:"Asia/Kolkata"});
-const value = entry => entry == null ? "Unavailable" : fmt.format(entry);
+const value = entry => entry == null ? "Insufficient data" : fmt.format(entry);
 const date = entry => shortDate.format(new Date(entry + "T00:00:00+05:30"));
 
 function el(tag, content, css) {
@@ -151,13 +164,12 @@ async function lookup(pin) {
   }
 }
 
-
 const costNames = {land:"Land preparation",seed:"Seed",fertilizer:"Fertilizer",protection:"Crop protection",irrigation:"Irrigation",
   labour:"Labour",machinery:"Machinery",harvest:"Harvesting",transport:"Transport",other:"Other expenses"};
 const scenarioNames = {conservative:"Conservative",average:"Average",optimistic:"Optimistic"};
-const MEDIA_VERSION = "20261202b";
+const MEDIA_VERSION = "20261214a";
 const credits = fetch("/assets/photos/credits.json?v=" + MEDIA_VERSION, {cache: "no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-const currency = amount => amount == null ? "Unavailable" : money.format(amount);
+const currency = amount => amount == null ? "Insufficient data" : money.format(amount);
 let plan;
 let budgets = {};
 
@@ -193,11 +205,43 @@ function guideItem(name, words) {
   return el("div", [el("span", name, "guide-label"), el("p", words, "guide-value")], "guide-item");
 }
 
-function cropGuide(crop, season) {
+function soilAnalysis(plan) {
+  const organicCarbon = plan.crops.map(crop=>crop.suitability.checks?.oc)
+    .find(check=>check?.status === "Review" || check?.status === "Supported");
+  return [description("Soil test",plan.soil_note),
+    ...(organicCarbon ? [note(organicCarbon.explanation)] : [])];
+}
+
+function cropAlerts(crop) {
+  const {checks, cautions} = crop.suitability;
+  if (!checks) {
+    // Older saved plans store field warnings as text instead of check results.
+    return (cautions || []).filter(words=>/^(The soil pH|Sandy soil|Check field drainage|The stated water supply|Check that water|The same crop)/.test(words));
+  }
+  const shownInSummary = ["n","p","k","oc","ph","soil_type","season","water"];
+  return Object.entries(checks)
+    .filter(([key, check])=>!shownInSummary.includes(key) &&
+      (check.status === "Conflict" || (check.status === "Review" && ["rotation","horizon"].includes(key))))
+    .map(([, check])=>check.explanation);
+}
+
+function cropReasons(crop) {
+  const {checks, reasons, soil, season} = crop.suitability;
+  const explained = [soil,season,crop.guide.water];
+  return (reasons || []).filter(reason=>{
+    if (explained.some(summary=>summary?.includes(reason))) return false;
+    if (reason.startsWith("Low available nitrogen")) return true;
+    return !["n","p","k","oc"].some(key=>checks?.[key]?.explanation === reason);
+  });
+}
+
+function cropGuide(crop) {
   const g = crop.guide;
   const calendar = crop.suitability?.calendar;
+  const waterPrefix = g.water + " ";
+  const irrigation = crop.suitability && g.irrigation.startsWith(waterPrefix)
+    ? g.irrigation.slice(waterPrefix.length) : g.irrigation;
   const cards = [
-    ...(season ? [guideItem("Sowing window", crop.suitability.season)] : []),
     ...(calendar ? [
       guideItem("State reference sowing window", calendar.sowing),
       guideItem("State reference harvesting window", calendar.harvest),
@@ -206,20 +250,18 @@ function cropGuide(crop, season) {
     guideItem("Seed per acre", g.seed),
     guideItem("Sowing and spacing", g.sow),
     guideItem("Fertilizer", "Use your Soil Health Card and the local variety package to set fertilizer quantities. The screening result does not prescribe rates."),
-    guideItem("Irrigation", g.irrigation),
+    guideItem("Irrigation", irrigation),
     guideItem("Duration", g.duration),
     guideItem("Harvest", g.harvest),
   ];
-  const precautions = (crop.suitability?.cautions || []).map(words => description("Precaution", words));
   const refs = el("p", [
     source("Cultivation reference", g.source),
     ...(calendar ? [" · ", source("ICAR crop calendar", calendar.source)] : []),
     ...(g.soil_source ? [" · ", source("Soil reference", g.soil_source)] : []),
   ], "small guide-sources");
   return disclosure("Cultivation guide", [
-    note("Reference methods and varieties. Confirm the package for your district and planting system before buying inputs."),
+    note(g.scope || "Reference methods and varieties. Confirm the package for your district and planting system before buying inputs."),
     el("div", cards, "guide-grid"),
-    ...(precautions.length ? [el("div", precautions, "guide-precautions")] : []),
     refs,
   ], "sprout");
 }
@@ -229,8 +271,11 @@ function protection(crop,media,threatPlaceholder=false) {
     el("div", crop.watchlist.map(item=>el("div",[
       el("div", [el("h4",item.name), el("span", item.kind, "threat-kind")], "threat-head"),
       ...photo(item.image,item.name,media,false,threatPlaceholder),
-      description("Symptoms",item.signs),description("Stage",item.stage),description("Conditions",item.conditions),
-      description("Monitoring",item.monitoring),description("Prevention and management",item.ipm),
+      description("Symptoms",item.signs),
+      ...(item.stage ? [description("Stage",item.stage)] : []),
+      ...(item.conditions ? [description("Conditions",item.conditions)] : []),
+      description("Monitoring",item.monitoring),
+      description("Prevention and management",item.ipm),
       el("p",[source("Field guide",item.source)],"small")
     ],"threat")), "threat-grid"),
     el("div", [
@@ -260,7 +305,7 @@ function estimate(crop, budget = {}) {
   const subtotal = entries.length ? entries.reduce((total,v)=>total+v,0) : null;
   const cost = budget.total ?? (budget.use_items && subtotal != null ? subtotal : crop.estimated_cost);
   const scenarios = Object.entries(crop.yield.scenarios).map(([key,harvest])=>{
-    const revenue = crop.price_calculation_available && price != null ? price*harvest.quintals : null;
+    const revenue = crop.price_calculation_available && price != null && harvest.quintals != null ? price*harvest.quintals : null;
     return {key, ...harvest, revenue, profit: revenue != null && cost != null ? revenue-cost : null};
   });
   return {price, defaultPrice, cost, subtotal, scenarios};
@@ -272,14 +317,14 @@ function amountField(label, amount, max, onChange, placeholder="") {
   return el("label",[label,input]);
 }
 function profitStatus(amount) {
-  if (amount == null) return {state: "unavailable", label: "Unavailable", text: "Unavailable"};
+  if (amount == null) return {state: "unavailable", label: "Insufficient data", text: "Insufficient data"};
   if (amount > 0) return {state: "positive", label: "Surplus", text: "+" + currency(amount)};
   if (amount < 0) return {state: "negative", label: "Loss", text: "−" + currency(Math.abs(amount))};
   return {state: "neutral", label: "Break-even", text: currency(0)};
 }
 function profitCell(amount) {
   const p = profitStatus(amount);
-  if (p.state === "unavailable") return [el("span", "Unavailable", "profit-pill unavailable")];
+  if (p.state === "unavailable") return [el("span", "Insufficient data", "profit-pill unavailable")];
   return [el("span", [el("strong", p.text), " ", el("small", p.label)], "profit-pill " + p.state)];
 }
 function marketBox(quote) {
@@ -299,34 +344,42 @@ function marketBox(quote) {
   return el("div", [
     el("div", [el("span", "Market quote", "sub-eyebrow"), el("div", badges, "quote-tags")], "market-quote-head"),
     el("p", [el("strong", amount), " · ", quote.market], "market-quote-main"),
-    el("p", [quote.commodity, quote.variety, quote.grade].join(" · ") + " · " + date(quote.date), "small"),
+    el("p", [quote.commodity, quote.variety, quote.grade].filter(Boolean).join(" · ") + " · " + date(quote.date), "small"),
     ...(quote.source ? [el("p", [source("Official market report", quote.source)], "small")] : []),
   ], "market-quote-box");
 }
 function harvestBox(crop) {
   const harvest = crop.yield.scenarios;
   const entries = Object.entries(harvest);
-  const maxQ = Math.max(...entries.map(([, row]) => row?.quintals ?? 0), 0);
-  const ariaSummary = entries.map(([key, row]) => `${scenarioNames[key]}: ${row?.quintals != null ? value(row.quintals) + " quintals" : "Unavailable"}`).join(", ");
-  const bars = el("div", entries.map(([key, row]) => {
-    const q = row?.quintals;
-    const pct = q != null && maxQ > 0 ? Math.max(0, Math.min(100, (q / maxQ) * 100)) : 0;
-    const fill = el("div", [], "bar-fill " + key);
-    fill.style.width = pct.toFixed(1) + "%";
-    const track = el("div", [fill], "bar-track");
-    return el("div", [
-      el("div", [el("strong", scenarioNames[key]), el("span", row?.quintals_per_acre != null ? value(row.quintals_per_acre) + " q/acre" : "Unavailable", "small")], "bar-meta"),
-      track,
-      el("div", [el("strong", q != null ? value(q) + " q" : "Unavailable"), el("span", row?.quintals_per_acre != null ? value(row.quintals_per_acre) + " q/ac" : "", "bar-sub-rate")], "bar-value-wrap"),
-    ], "harvest-bar-row");
-  }), "harvest-bars-bento");
-  bars.setAttribute("role", "img");
-  bars.setAttribute("aria-label", "Estimated harvest scenarios: " + ariaSummary);
+  const availableEntries = entries.filter(([, row]) => row?.quintals != null);
+  const maxQ = Math.max(...availableEntries.map(([, row]) => row.quintals), 0);
+  const ariaSummary = entries.map(([key, row]) => `${scenarioNames[key]}: ${row?.quintals != null ? value(row.quintals) + " quintals" : "Insufficient data"}`).join(", ");
+  const bars = availableEntries.length
+    ? (() => {
+        const container = el("div", availableEntries.map(([key, row]) => {
+          const q = row.quintals;
+          const pct = maxQ > 0 ? Math.max(0, Math.min(100, (q / maxQ) * 100)) : 0;
+          const fill = el("div", [], "bar-fill " + key);
+          fill.style.width = pct.toFixed(1) + "%";
+          const track = el("div", [fill], "bar-track");
+          return el("div", [
+            el("div", [el("strong", scenarioNames[key]), el("span", row?.quintals_per_acre != null ? value(row.quintals_per_acre) + " q/acre" : "Insufficient data", "small")], "bar-meta"),
+            track,
+            el("div", [el("strong", value(q) + " q"), el("span", row?.quintals_per_acre != null ? value(row.quintals_per_acre) + " q/ac" : "", "bar-sub-rate")], "bar-value-wrap"),
+          ], "harvest-bar-row");
+        }), "harvest-bars-bento");
+        container.setAttribute("role", "img");
+        container.setAttribute("aria-label", "Estimated harvest scenarios: " + ariaSummary);
+        return container;
+      })()
+    : el("p", "Insufficient data for a verified harvest quantity.", "harvest-empty-note");
+  const yearsText = crop.yield.years?.length ? crop.yield.years.join(", ") + " · " : "";
   return el("div", [
     el("div", [el("span", [svgIcon(ICONS.chart)], "mini-icon"), el("div", [
       el("h4", "Harvest estimation"),
-      el("p", crop.yield.scope + " records · " + crop.yield.years.join(", ") + " · " + crop.yield.basis, "small"),
+      el("p", crop.yield.scope + " records · " + yearsText + crop.yield.basis, "small"),
     ])], "harvest-head"),
+    ...(crop.yield.limitation ? [note(crop.yield.limitation)] : []),
     note("Scenarios use the lowest, average and highest observed annual yields. Price and expenses are held constant across all three."),
     bars,
   ], "harvest-bento");
@@ -349,12 +402,19 @@ function comparison(plan, target, selectedKey=null) {
       metric("Suitability",c=>[el("span", c.suitability.category, "tag " + c.suitability.category.toLowerCase())]),
       metric("Crop duration",c=>c.guide.duration),
       metric("Water needs",c=>c.guide.water),
-      metric("Average harvest",c=>value(c.yield.scenarios.average.quintals)+" q"),
+      metric("Average harvest",c=>c.yield.scenarios.average.quintals == null ? "Insufficient data" : value(c.yield.scenarios.average.quintals)+" q"),
       metric("Seed cost",(_,b)=>currency(b.items?.seed)),
       metric("Cultivation cost",(_,__,e)=>currency(e.cost)),
       metric("Average revenue",(_,__,e)=>currency(e.scenarios[1].revenue)),
       metric("Average profit",(_,__,e)=>profitCell(e.scenarios[1].profit)),
-      metric("Main risks",c=>c.suitability.cautions[0] || c.watchlist[0]?.name || "Confirm field conditions"),
+      metric("Main risks",c=>{
+        const checks = c.suitability.checks;
+        if (!checks) return c.suitability.cautions?.[0] || c.watchlist[0]?.name || "Confirm field conditions";
+        if (["Review","Conflict","Unknown"].includes(checks?.water?.status)) return "Water supply";
+        if (["Review","Conflict"].includes(checks?.ph?.status)) return "Soil pH";
+        if (["Review","Conflict"].includes(checks?.soil_type?.status)) return "Soil and drainage";
+        return c.watchlist[0]?.name || "None listed";
+      }),
     ], selectedCol > 0 ? selectedCol : -1)
   );
 }
@@ -369,10 +429,10 @@ function finances(crop, onBudgetChange) {
     const average=e.scenarios.find(row=>row.key==="average");
     const avgProfit = profitStatus(average?.profit);
     const kpiData = [
-      {label: "Estimated average harvest", val: value(average?.quintals)+" q", sub: average?.quintals_per_acre != null ? value(average.quintals_per_acre)+" q/acre" : "", cls: "kpi-harvest", icon: "sprout"},
+      {label: "Estimated average harvest", val: average?.quintals == null ? "Insufficient data" : value(average.quintals)+" q", sub: average?.quintals_per_acre != null ? value(average.quintals_per_acre)+" q/acre" : "", cls: "kpi-harvest", icon: "sprout"},
       {label: "Cultivation expenses", val: currency(e.cost), sub: budget.total != null ? "Manual total" : budget.use_items && e.subtotal != null ? "From breakdown" : crop.estimated_cost != null ? "CACP benchmark" : "Not entered", cls: "kpi-expenses", icon: "receipt"},
-      {label: "Gross revenue", val: currency(average?.revenue), sub: e.price != null ? currency(e.price)+"/quintal" : "Price needed", cls: "kpi-revenue", icon: "trend"},
-      {label: "Estimated net profit", val: avgProfit.text, sub: avgProfit.state === "unavailable" ? (crop.price_calculation_available ? "Price or cost needed" : "Rice basis pending") : "", cls: "kpi-profit metric-profit is-" + avgProfit.state, icon: "rupee", badge: avgProfit.state === "unavailable" ? null : avgProfit.label},
+      {label: "Gross revenue", val: currency(average?.revenue), sub: !crop.price_calculation_available ? "Harvest or product basis needed" : e.price != null ? currency(e.price)+"/quintal" : "Price needed", cls: "kpi-revenue", icon: "trend"},
+      {label: "Estimated net profit", val: avgProfit.text, sub: avgProfit.state === "unavailable" ? (crop.price_calculation_available ? "Price or cost needed" : "Harvest or product basis needed") : "", cls: "kpi-profit metric-profit is-" + avgProfit.state, icon: "rupee", badge: avgProfit.state === "unavailable" ? null : avgProfit.label},
     ];
     const metrics=el("div", kpiData.map(k => el("div", [
       el("div", [el("span", k.label, "metric-label"), el("span", [svgIcon(ICONS[k.icon])], "kpi-icon")], "kpi-top"),
@@ -396,7 +456,7 @@ function finances(crop, onBudgetChange) {
           ...(priceHint == null ? [note("Enter a confirmed selling price. Unverified or older quotes are excluded from calculations.")] : []),
         ], "finance-controls-box");
       })()
-    : el("div", [note("Revenue is unavailable until the production and selling price use the same rice product basis.")], "finance-controls-box is-note");
+    : el("div", [note("Insufficient data for revenue. A verified harvest quantity and matching sale product are needed.")], "finance-controls-box is-note");
   const parts = [
     el("div", [el("span", [svgIcon(ICONS.chart)], "summary-icon"), el("h3","Harvest, expenses and returns")], "section-heading"),
     el("div", [harvestBox(crop), el("div", [marketBox(crop.market), controlsBox], "economics-side-stack")], "economics-top-grid"),
@@ -421,10 +481,28 @@ function finances(crop, onBudgetChange) {
   repaint();
   return el("section",parts,"section");
 }
-function suitabilityPanel(s) {
-  const isSevere = text => /outside the screening range|may be inadequate for this crop/i.test(text);
-  const severe = s.cautions.filter(isSevere);
-  const attention = s.cautions.filter(text => !isSevere(text));
+function suitabilityPanel(crop) {
+  const s = crop.suitability;
+  const alerts = cropAlerts(crop);
+  let favourable;
+  let attention;
+  let severe;
+  if (s.checks) {
+    favourable = cropReasons(crop);
+    const conflictItems = Object.values(s.checks)
+      .filter(entry => entry.status === "Conflict")
+      .map(entry => entry.explanation);
+    severe = [...new Set([...alerts, ...conflictItems])];
+    const severeSet = new Set(severe);
+    attention = (s.cautions || []).filter(text => !severeSet.has(text));
+  } else {
+    favourable = s.reasons || [];
+    const isSevere = text => /outside the screening range|may be inadequate for this crop/i.test(text);
+    const severeLegacy = (s.cautions || []).filter(isSevere);
+    severe = [...new Set([...alerts, ...severeLegacy])];
+    const severeSet = new Set(severe);
+    attention = (s.cautions || []).filter(text => !severeSet.has(text));
+  }
   const block = (title, items, fallback, iconName, css) => el("div", [
     el("div", [el("span", [svgIcon(ICONS[iconName])], "suit-icon"), el("h4", title)], "suit-head"),
     ...(items.length
@@ -432,13 +510,14 @@ function suitabilityPanel(s) {
       : [el("p", fallback, "small")]),
   ], "suit-box " + css);
   return el("div", [
-    block("Favourable conditions", s.reasons, "No specific favourable signals recorded.", "check", "suit-favourable"),
+    block("Favourable conditions", favourable, "No specific favourable signals recorded.", "check", "suit-favourable"),
     block("Conditions requiring attention", attention, "No additional soil or season cautions flagged.", "info", "suit-attention"),
-    block("Main limitations and risks", severe, "No severe screening limits triggered; confirm field conditions and watchlists below.", "warning", severe.length ? "suit-risks has-risks" : "suit-risks"),
+    block("Before planting & risks", severe, "No severe screening limits triggered; confirm field conditions and watchlists below.", "warning", severe.length ? "suit-risks has-risks" : "suit-risks"),
   ], "suitability-grid");
 }
-function renderCropDetail(crop, season, media, onBudgetChange) {
+function renderCropDetail(crop, media, onBudgetChange) {
   const s = crop.suitability;
+  const alerts = cropAlerts(crop);
   const specCards = [
     ["Duration", crop.guide.duration],
     ["Water", crop.guide.water],
@@ -453,18 +532,41 @@ function renderCropDetail(crop, season, media, onBudgetChange) {
         el("div", [
           el("div", [el("h2", crop.name), el("span", s.category + " suitability", "tag " + s.category.toLowerCase())], "summary"),
           el("div", specCards, "crop-specs-grid"),
+          ...(alerts.length ? [el("div", [el("h3", "Before planting"), el("ul", alerts.map(words => el("li", words)))], "crop-alerts")] : []),
         ], "crop-header-copy"),
       ], "crop-overview"),
     ], "detail-overview-wrap"),
-    suitabilityPanel(s),
+    suitabilityPanel(crop),
     finances(crop, onBudgetChange),
-    el("div", [cropGuide(crop, season), protection(crop, media)], "crop-guides-stack"),
+    el("div", [cropGuide(crop), protection(crop, media)], "crop-guides-stack"),
   ], "card crop-result-card analysis-panel");
+}
+
+function nutrientUnitFor(farm, key) {
+  if (farm.nutrient_units) {
+    const unit = farm.nutrient_units[key];
+    return unit && unit !== "other" ? unit : null;
+  }
+  return farm.nutrient_unit === "kg_ha" ? "kg/ha" : null;
+}
+
+function summarizeNutrientUnits(farm) {
+  if (!farm.nutrient_units) {
+    return farm.nutrient_unit === "kg_ha"
+      ? {label: "Available N, P & K (kg/ha)", warn: false}
+      : {label: "Other or unknown units", warn: true};
+  }
+  const entered = ["n", "p", "k"].filter(key => farm[key] != null);
+  if (!entered.length) return {label: "NPK readings not entered", warn: true};
+  const units = entered.map(key => nutrientUnitFor(farm, key));
+  if (units.every(unit => unit === "kg/ha")) return {label: "Available N, P & K (kg/ha)", warn: false};
+  if (units.some(unit => unit === "kg/ha")) return {label: "Mixed / partial units", warn: true};
+  return {label: "Other or unknown units", warn: true};
 }
 
 async function renderPlan(next) {
   plan = next;
-  budgets = structuredClone(next.budgets);
+  budgets = structuredClone(next.budgets || {});
   const media = await credits;
   const farm = next.farm;
   const summary = el("h1","Your farming plan");
@@ -487,24 +589,43 @@ async function renderPlan(next) {
     ["Irrigation", farm.irrigation, "", "water"],
     ["Soil type", farm.soil_type, "", "soil"],
     ...(farm.previous_crop ? [["Previous crop", farm.previous_crop, "", "sprout"]] : []),
+    ...(farm.available_water_mm != null ? [["Water reserve", value(farm.available_water_mm) + " mm", "Cycle supply", "water"]] : []),
   ].map(([label, val, sub, icon]) => el("div", [
     el("span", [svgIcon(ICONS[icon])], "meta-icon"),
     el("div", [el("span", label, "meta-label"), el("strong", val), ...(sub ? [el("span", sub, "meta-sub")] : [])], "meta-copy"),
   ], "farm-meta-tile"));
 
-  const unitLabel = farm.nutrient_unit === "kg_ha"
-    ? "Available N, P & K (kg/ha)"
-    : "Other or unknown units";
-  const soilWarn = farm.nutrient_unit !== "kg_ha" || /^Review low/i.test(next.soil_note || "");
+  const unitSummary = summarizeNutrientUnits(farm);
+  const organicCarbonCheck = next.crops.map(crop => crop.suitability?.checks?.oc)
+    .find(check => check?.status === "Review" || check?.status === "Supported");
+  const soilWarn = unitSummary.warn ||
+    /^(Review low|Nutrient suitability is incomplete)/i.test(next.soil_note || "") ||
+    organicCarbonCheck?.status === "Review";
+
   const soilTiles = [
-    ["pH", value(farm.ph), "Acidity", "ph"],
-    ["N", value(farm.n), "Nitrogen", "n"],
-    ["P", value(farm.p), "Phosphorus", "p"],
-    ["K", value(farm.k), "Potassium", "k"],
-  ].map(([abbr, val, name, cls]) => el("div", [
+    ["pH", value(farm.ph), "Acidity", "Scale 0–14", "ph"],
+    ...(["n", "p", "k"].map(key => {
+      const label = key === "n" ? "Nitrogen" : key === "p" ? "Phosphorus" : "Potassium";
+      const val = farm[key];
+      const unit = nutrientUnitFor(farm, key);
+      const unitHint = val == null ? "Not provided" : unit ? unit : "Unit unknown";
+      return [key.toUpperCase(), val == null ? "—" : value(val), label, unitHint, key];
+    })),
+  ].map(([abbr, val, name, unitHint, cls]) => el("div", [
     el("div", [el("span", abbr, "soil-abbr"), el("span", name, "soil-name")], "soil-tile-head"),
     el("strong", val),
+    el("span", unitHint, "soil-unit-tag"),
   ], "soil-mini-tile soil-" + cls));
+
+  const extraSoilEntries = Object.entries(farm.additional_soil || {});
+  const extraSoilRow = extraSoilEntries.length
+    ? el("div", extraSoilEntries.map(([key, reading]) =>
+        el("span", `${key.toUpperCase()}: ${value(reading.value)}${reading.unit ? " " + reading.unit : " (unit unknown)"}`, "soil-extra-pill")
+      ), "soil-extra-grid")
+    : null;
+  const excludedNote = farm.screening_excluded?.length
+    ? note("Excluded from nutrient screening: " + farm.screening_excluded.map(k => k.toUpperCase()).join(", ") + ".")
+    : null;
 
   const overviewSection = el("section", [
     el("div", [el("p", "FARM OVERVIEW", "eyebrow"), el("h2", next.location.district + ", " + next.location.state)], "compact-card-head"),
@@ -514,13 +635,15 @@ async function renderPlan(next) {
   const soilProfileSection = el("section", [
     el("div", [
       el("div", [el("p", "SOIL PROFILE", "eyebrow"), el("h2", "Soil readings")]),
-      el("span", unitLabel, "unit-pill" + (farm.nutrient_unit !== "kg_ha" ? " is-other" : "")),
+      el("span", unitSummary.label, "unit-pill" + (unitSummary.warn ? " is-other" : "")),
     ], "soil-profile-head"),
     el("div", soilTiles, "soil-profile-grid"),
+    ...(extraSoilRow ? [extraSoilRow] : []),
     el("div", [
       el("span", [svgIcon(ICONS[soilWarn ? "warning" : "info"])], "soil-note-icon"),
-      el("p", next.soil_note, "small"),
+      el("div", soilAnalysis(next)),
     ], "soil-note-banner" + (soilWarn ? " is-warn" : "")),
+    ...(excludedNote ? [excludedNote] : []),
   ], "card soil-profile-card");
 
   const sections = [
@@ -530,8 +653,9 @@ async function renderPlan(next) {
     ],"page-title results-topbar"),
     el("div", [overviewSection, soilProfileSection], "results-overview-grid"),
   ];
-  if (!next.crops.length) sections.push(el("section",[el("h2","Crop recommendations"),note("There is too little matching crop evidence for this region and season.")],"card"));
-  else {
+  if (!next.crops.length) {
+    sections.push(el("section",[el("h2","Crop recommendations"),note("No supported crops passed the available field checks. Review soil, water access and the local crop package with your KVK.")],"card"));
+  } else {
     let selectedKey = next.crops[0].crop;
     const compare = el("section",[],"card comparison-card");
     const detailHost = el("div", [], "selected-analysis-host");
@@ -565,7 +689,7 @@ async function renderPlan(next) {
       }
       const selectedCrop = next.crops.find(c => c.crop === selectedKey);
       if (selectedCrop) {
-        detailHost.replaceChildren(renderCropDetail(selectedCrop, next.season, media, onBudgetChange));
+        detailHost.replaceChildren(renderCropDetail(selectedCrop, media, onBudgetChange));
       }
       comparison(next, compare, selectedKey);
       if (userTriggered) {
@@ -577,7 +701,7 @@ async function renderPlan(next) {
     const gridCards = next.crops.map(crop => {
       const s = crop.suitability;
       const e = estimate(crop, budgets[crop.crop] || {});
-      const avgHarvest = value(crop.yield.scenarios.average.quintals) + " q";
+      const avgHarvest = crop.yield.scenarios.average.quintals == null ? "Insufficient data" : value(crop.yield.scenarios.average.quintals) + " q";
       const avgProfit = profitStatus(e.scenarios.find(r => r.key === "average")?.profit);
       const profitValue = el("strong", avgProfit.text);
       const profitBadge = el("span", avgProfit.state === "unavailable" ? "" : avgProfit.label, "grid-profit-tag");
@@ -613,6 +737,18 @@ async function renderPlan(next) {
     );
     selectCrop(selectedKey, false);
   }
+  if (next.excluded_crops?.length) {
+    const excludedItems = next.excluded_crops.map(item => el("li", [
+      el("strong", item.name + ": "),
+      (item.reasons || []).join(" ") || "Excluded by agronomic screening.",
+    ]));
+    const excludedCard = disclosure(`Crops excluded by field checks (${next.excluded_crops.length})`, [
+      note("These regional crops triggered a major soil, pH, water, or climate conflict for your inputs."),
+      el("ul", excludedItems, "excluded-crops-list"),
+    ], "warning");
+    excludedCard.classList.add("excluded-crops-details");
+    sections.push(excludedCard);
+  }
   output.replaceChildren(...sections);
   const recent=document.querySelector("#dashboard-plan");
   const open=el("a","View current plan ↗","action");open.href="#results";
@@ -627,9 +763,27 @@ const soilFeedback = document.querySelector("#soil-feedback");
 const soilStateBadge = document.querySelector("#soil-state-badge");
 const soilFileMeta = document.querySelector("#soil-file-meta");
 const soilStatus = document.querySelector("#soil-status");
-const unitNote = document.querySelector("#unit-note");
+const soilReview = document.querySelector("#soil-review");
+const compareButton = document.querySelector("#compare-crops") || submitButton;
+const optionalSoil = document.querySelector("#optional-soil");
+const microSoil = document.querySelector("#micro-soil");
 const nutrientKeys = ["ph", "n", "p", "k"];
-const nutrientLabels = {ph: "pH", n: "N", p: "P", k: "K"};
+const massUnits = ["kg/ha","mg/kg","ppm","%"];
+const soilFields = [
+  ["ph","Soil pH",[]], ["n","Nitrogen (N)",massUnits], ["p","Phosphorus (P)",massUnits], ["k","Potassium (K)",massUnits],
+  ["ec","Electrical conductivity (EC)",["dS/m","mS/cm"]], ["oc","Organic carbon (OC)",massUnits],
+  ["s","Sulphur (S)",massUnits], ["ca","Calcium (Ca)",[...massUnits,"cmol(+)/kg","meq/100g"]],
+  ["mg","Magnesium (Mg)",[...massUnits,"cmol(+)/kg","meq/100g"]], ["cec","Cation exchange capacity (CEC)",["cmol(+)/kg","meq/100g"]],
+  ["zn","Zinc (Zn)",massUnits], ["fe","Iron (Fe)",massUnits], ["mn","Manganese (Mn)",massUnits],
+  ["cu","Copper (Cu)",massUnits], ["b","Boron (B)",massUnits], ["mo","Molybdenum (Mo)",massUnits],
+];
+const coreNutrients = ["n","p","k"];
+const soilControls = new Map();
+const excludedNutrients = new Set();
+let reportVersion = 0;
+let importingSoil = false;
+let submittingPlan = false;
+let soilPreview = null;
 const allowedMimeTypes = new Set(["application/pdf", "image/png", "image/jpeg", "image/webp"]);
 const allowedExtPattern = /\.(pdf|png|jpe?g|webp)$/i;
 
@@ -666,16 +820,29 @@ function setExtractedFields(fields) {
     if (card) card.classList.toggle("is-extracted", active);
   }
 }
-function updateUnitNote() {
-  if (!unitNote) return;
-  const selected = form.elements.nutrient_unit.value;
-  unitNote.dataset.unit = selected;
-  unitNote.textContent = selected === "kg_ha"
-    ? "Supported unit: readings in kg/ha are evaluated directly against standard soil ranges. Values are never silently converted."
-    : "Other or unknown units: readings are retained as entered and are not silently converted to kg/ha.";
+
+function soilUnit(label, units) {
+  const select = el("select");
+  select.setAttribute("aria-label",label+" unit");
+  select.add(new Option("Choose unit",""));
+  for (const unit of units) select.add(new Option(unit,unit));
+  select.add(new Option("Unknown","unknown"));
+  return select;
 }
-form.elements.nutrient_unit.addEventListener("change", updateUnitNote);
-updateUnitNote();
+
+for (const [index,[key,label,units]] of soilFields.entries()) {
+  const field = form.elements[key] || el("input");
+  const unit = units.length ? soilUnit(label,units) : null;
+  if (index >= 4) {
+    Object.assign(field,{type:"number",min:0,max:100000,step:"any"});
+    const group = el("div",[el("label",[label,field]),unit],"soil-reading");
+    (index < 10 ? optionalSoil : microSoil).append(group);
+  } else if (unit) {
+    field.closest(".soil-reading").append(unit);
+  }
+  soilControls.set(key,{field,unit});
+}
+soilFormReady = true;
 
 for (const key of nutrientKeys) {
   form.elements[key].addEventListener("input", () => {
@@ -684,6 +851,151 @@ for (const key of nutrientKeys) {
     if (pill) pill.hidden = true;
     if (card) card.classList.remove("is-extracted");
   });
+}
+
+function syncSoilForm() {
+  const reviewing = soilPreview !== null;
+  compareButton.disabled = importingSoil || reviewing || submittingPlan;
+  if (nextButton) nextButton.disabled = currentStep === 1 && (importingSoil || reviewing);
+  upload.disabled = submittingPlan;
+  for (const {field,unit} of soilControls.values()) {
+    field.readOnly = reviewing;
+    if (unit) unit.disabled = reviewing;
+  }
+}
+
+function closeSoilReview(restore) {
+  if (soilPreview && restore) {
+    for (const [key,original] of soilPreview) {
+      const {field,unit} = soilControls.get(key);
+      field.value = original.value;
+      if (unit) unit.value = original.unit;
+    }
+  }
+  soilPreview = null;
+  soilReview.replaceChildren();
+  soilReview.hidden = true;
+}
+
+function reviewSoilReport(readings, file=null) {
+  const heading = el("h3","Review extracted soil data");
+  heading.id = "soil-review-title";
+  const rows = [];
+  const extractedCore = [];
+  soilPreview = new Map();
+  for (const [key,label,units] of soilFields) {
+    const reading = readings[key];
+    if (!reading) continue;
+    const control = soilControls.get(key);
+    soilPreview.set(key,{value:control.field.value,unit:control.unit?.value});
+    const field = el("input");
+    Object.assign(field,{type:"number",min:0,max:control.field.max,step:"any",value:reading.value ?? ""});
+    const unit = units.length ? soilUnit(label,units) : null;
+    const unitSupported = units.includes(reading.unit);
+    if (unit) unit.value = unitSupported ? reading.unit : "";
+    control.field.value = field.value;
+    if (control.unit) control.unit.value = unit.value;
+    if (field.value !== "" && nutrientKeys.includes(key)) extractedCore.push(key);
+    const row = el("div",[el("label",[label,field])],"soil-review-row");
+    if (unit) row.append(el("label",["Unit",unit]));
+    const warning = reading.warning || (unit && !unitSupported ? "Select the unit shown on the report." : "");
+    if (warning) row.append(el("p",warning,"small soil-warning"));
+    let exclude = null;
+    if (reading.screening_excluded && coreNutrients.includes(key)) {
+      exclude = el("input");
+      Object.assign(exclude,{type:"checkbox",checked:true});
+      row.append(el("label",[exclude,"Exclude this reading from nutrient screening"],"choice soil-warning"));
+    }
+    rows.push({key,field,unit,row,exclude});
+  }
+  setExtractedFields(extractedCore);
+  const confirm = el("button","Confirm Soil Data");
+  confirm.type = "button";
+  const cancel = el("button","Use manual entry","quote-button");
+  cancel.type = "button";
+  const reviewStatus = note("");
+  reviewStatus.setAttribute("role","status");
+  confirm.addEventListener("click",()=>{
+    for (const {field,unit} of rows) {
+      if (!field.reportValidity()) return;
+      if (field.value && unit && !unit.value) {
+        reviewStatus.textContent = "Choose the unit shown on the report, or choose Unknown.";
+        unit.focus();
+        return;
+      }
+    }
+    const confirmedCore = [];
+    for (const {key,field,unit,exclude} of rows) {
+      const control = soilControls.get(key);
+      control.field.value = field.value;
+      if (control.unit) control.unit.value = field.value ? unit.value : "";
+      excludedNutrients.delete(key);
+      if (exclude?.checked && field.value) excludedNutrients.add(key);
+      if (field.value !== "" && nutrientKeys.includes(key)) confirmedCore.push(key);
+    }
+    setExtractedFields(confirmedCore);
+    closeSoilReview(false);
+    syncSoilForm();
+    setSoilFeedback("completed", "Data confirmed", "Soil data confirmed. Complete the remaining farm details before comparing crops.", file);
+    upload.focus();
+  });
+  cancel.addEventListener("click",()=>{
+    closeSoilReview(true);
+    upload.value = "";
+    setExtractedFields([]);
+    syncSoilForm();
+    setSoilFeedback("idle", "Manual entry", "Enter the soil readings manually.");
+    soilControls.get("ph").field.focus();
+  });
+  soilReview.replaceChildren(heading,note("Check the readings and units against your report before confirming."),
+    ...rows.map(entry=>entry.row),el("div",[confirm,cancel],"soil-actions"),reviewStatus);
+  soilReview.hidden = false;
+  const extracted = rows.filter(({field})=>field.value !== "").length;
+  const missing = soilFields.length - extracted;
+  setSoilFeedback(
+    extracted === soilFields.length ? "completed" : "partial",
+    extracted === soilFields.length ? "Extraction completed" : "Review extracted data",
+    `Extracted ${extracted} of ${soilFields.length} soil readings. ${missing} could not be filled in. Review the values and units below.`,
+    file
+  );
+}
+
+async function handleSoilUpload() {
+  const file = upload.files[0];
+  if (!file) {
+    setExtractedFields([]);
+    setSoilFeedback("idle", "No file selected", "Optional — upload a PDF or clear soil-report image (up to 8 MB), or enter readings manually below.");
+    return;
+  }
+  const current = ++reportVersion;
+  closeSoilReview(true);
+  setExtractedFields([]);
+  if (!isAllowedSoilFile(file)) {
+    setSoilFeedback("error", "Invalid file", "Choose a PDF, PNG, JPEG or WebP file.", file);
+    upload.value = "";
+    return;
+  }
+  importingSoil = true;
+  syncSoilForm();
+  setSoilFeedback("extracting", "Extracting soil readings", "Reading the soil report…", file);
+  try {
+    if (file.size > 8*1024*1024) throw Error("The report exceeds the 8 MB upload limit.");
+    const {readings} = await api("/api/soil-report",file);
+    if (current !== reportVersion) return;
+    if (!readings || !soilFields.some(([key])=>readings[key] && typeof readings[key] === "object")) {
+      throw Error("The app received an unreadable extraction result. Restart Fieldwise and try again.");
+    }
+    reviewSoilReport(readings, file);
+  } catch (error) {
+    if (current !== reportVersion) return;
+    setSoilFeedback("error", "Extraction failed", error.message, file);
+    upload.value = "";
+  } finally {
+    if (current === reportVersion) {
+      importingSoil = false;
+      syncSoilForm();
+    }
+  }
 }
 
 browseSoil?.addEventListener("click", () => upload.click());
@@ -699,55 +1011,24 @@ dropZone.addEventListener("drop",event=>{
   const transfer=new DataTransfer();transfer.items.add(file);upload.files=transfer.files;
   upload.dispatchEvent(new Event("change"));
 });
-upload.addEventListener("change",async ()=>{
-  if (!upload.files.length) {
-    setExtractedFields([]);
-    setSoilFeedback("idle", "No file selected", "Optional — upload a PDF or clear soil-report image (up to 8 MB), or enter readings manually below.");
-    return;
+upload.addEventListener("change",handleSoilUpload);
+
+function soilPayload() {
+  const measuredUnit = unit => unit.value && unit.value !== "unknown" ? unit.value : null;
+  const nutrient_units = Object.fromEntries(coreNutrients.map(key=>[key,measuredUnit(soilControls.get(key).unit)]));
+  const additional_soil = {};
+  for (const [key] of soilFields.slice(4)) {
+    const {field,unit} = soilControls.get(key);
+    if (field.value) additional_soil[key] = {value:Number(field.value),unit:measuredUnit(unit)};
   }
-  const file = upload.files[0];
-  setExtractedFields([]);
-  if (!isAllowedSoilFile(file)) {
-    setSoilFeedback("error", "Invalid file", "Choose a PDF, PNG, JPEG or WebP file.", file);
-    return;
-  }
-  if (file.size>8*1024*1024) {
-    setSoilFeedback("error", "Invalid file", "Choose a file under 8 MB.", file);
-    return;
-  }
-  setSoilFeedback("selected", "File selected", "Preparing to read your soil report…", file);
-  setSoilFeedback("extracting", "Extracting soil readings", "Reading the soil report…", file);
-  try{
-    const result=await api("/api/soil-report",file);
-    if(upload.files[0]!==file)return;
-    const extracted = [];
-    for(const [field,reading] of Object.entries(result.readings)) {
-      if (form.elements[field]) {
-        form.elements[field].value = reading;
-        if (nutrientKeys.includes(field)) extracted.push(field);
-      }
-    }
-    form.elements.nutrient_unit.value="other";
-    updateUnitNote();
-    setExtractedFields(extracted);
-    if (extracted.length === nutrientKeys.length) {
-      setSoilFeedback("completed", "Extraction completed", "All 4 soil readings were extracted. Check the values and select your report's nutrient units below before submitting.", file);
-    } else if (extracted.length > 0) {
-      const names = extracted.map(key => nutrientLabels[key]).join(", ");
-      setSoilFeedback("partial", "Partial extraction", `${extracted.length} of 4 readings extracted (${names}). Enter the remaining readings manually and verify nutrient units.`, file);
-    } else {
-      setSoilFeedback("error", "Extraction failed", "No clear pH or NPK readings were found. Enter the values from the report manually.", file);
-    }
-  }catch(error){
-    if(upload.files[0]===file) setSoilFeedback("error", "Extraction failed", error.message, file);
-  }
-});
+  return {nutrient_units,additional_soil,screening_excluded:[...excludedNutrients]};
+}
 
 form.addEventListener("submit",async event=>{
   event.preventDefault();
-  if (submitButton.disabled) return;
-  const button=submitButton;
-  button.disabled=true;
+  if (importingSoil || soilPreview || submittingPlan) return;
+  submittingPlan=true;
+  syncSoilForm();
   status.textContent="Checking your farm details…";
   status.classList.remove("error");
   try {
@@ -758,12 +1039,23 @@ form.addEventListener("submit",async event=>{
       showStep(0);districtSelect.focus();status.textContent="Choose your district, then compare crops.";return;
     }
     const values=Object.fromEntries(new FormData(form));
-    for(const name of ["acres","ph","n","p","k","location_index"]) values[name]=Number(values[name]);
+    for(const name of ["acres","ph","location_index"]) values[name]=Number(values[name]);
+    values.available_water_mm = values.available_water_mm === "" ? null : Number(values.available_water_mm);
+    for(const name of coreNutrients) {
+      values[name] = values[name] === "" ? null : Number(values[name]);
+      const {unit} = soilControls.get(name);
+      if (values[name] !== null && !unit.value) {
+        showStep(1);
+        unit.focus();
+        throw Error("Choose a reporting unit for "+name.toUpperCase()+", or choose Unknown.");
+      }
+    }
+    Object.assign(values,soilPayload());
     await renderPlan(await api("/api/recommend",values));
     status.textContent="";
     location.hash="results";
   } catch(error) {status.classList.add("error");status.textContent=error.message}
-  finally {button.disabled=false}
+  finally {submittingPlan=false;syncSoilForm()}
 });
 
 function formatSavedDate(timestamp) {
@@ -912,13 +1204,42 @@ async function savedPage(view, isCurrent = () => true) {
 
   view.replaceChildren(intro, overviewGrid, openStatus, el("div", rows, "saved-grid"));
 }
+
 const CROP_ENCYCLOPEDIA_META = {
   rice: {botanical: "Oryza sativa", group: "Cereal"},
-  maize: {botanical: "Zea mays", group: "Cereal"},
+  wheat: {botanical: "Triticum aestivum", group: "Cereal"},
+  maize: {botanical: "Zea mays ssp. mays", group: "Cereal"},
+  ragi: {botanical: "Eleusine coracana ssp. coracana", group: "Cereal"},
+  jowar: {botanical: "Sorghum bicolor", group: "Cereal"},
+  bajra: {botanical: "Pennisetum glaucum", group: "Cereal"},
+  barley: {botanical: "Hordeum vulgare", group: "Cereal"},
   chickpea: {botanical: "Cicer arietinum", group: "Pulse"},
   pigeonpeas: {botanical: "Cajanus cajan", group: "Pulse"},
   mungbean: {botanical: "Vigna radiata", group: "Pulse"},
   blackgram: {botanical: "Vigna mungo", group: "Pulse"},
+  cowpea: {botanical: "Vigna unguiculata", group: "Pulse"},
+  lentil: {botanical: "Lens culinaris", group: "Pulse"},
+  fieldpea: {botanical: "Pisum sativum", group: "Pulse"},
+  groundnut: {botanical: "Arachis hypogaea", group: "Oilseed"},
+  soybean: {botanical: "Glycine max", group: "Oilseed"},
+  sunflower: {botanical: "Helianthus annuus", group: "Oilseed"},
+  mustard: {botanical: "Brassica juncea", group: "Oilseed"},
+  sesame: {botanical: "Sesamum indicum", group: "Oilseed"},
+  castor: {botanical: "Ricinus communis", group: "Oilseed"},
+  cotton: {botanical: "Gossypium hirsutum", group: "Commercial"},
+  sugarcane: {botanical: "Saccharum officinarum", group: "Commercial"},
+  jute: {botanical: "Corchorus capsularis", group: "Commercial"},
+  tobacco: {botanical: "Nicotiana tabacum", group: "Commercial"},
+  tomato: {botanical: "Lycopersicon esculentum", group: "Vegetable"},
+  onion: {botanical: "Allium cepa", group: "Vegetable"},
+  potato: {botanical: "Solanum tuberosum", group: "Vegetable"},
+  chilli: {botanical: "Capsicum annuum", group: "Vegetable"},
+  brinjal: {botanical: "Solanum melongena", group: "Vegetable"},
+  mango: {botanical: "Mangifera indica", group: "Fruit"},
+  banana: {botanical: "Musa sp.", group: "Fruit"},
+  papaya: {botanical: "Carica papaya", group: "Fruit"},
+  pomegranate: {botanical: "Punica granatum", group: "Fruit"},
+  coconut: {botanical: "Cocos nucifera", group: "Plantation"},
 };
 
 function renderEncyclopediaDetail(crop, media) {
@@ -983,7 +1304,7 @@ async function cropPage(view, isCurrent = () => true) {
   const overviewStrip = el("div", [
     el("article", [
       el("span", [svgIcon(ICONS.sprout)], "enc-stat-icon"),
-      el("div", [el("strong", String(crops.length)), el("span", "Supported crops", "enc-stat-title"), el("p", "Cereal and pulse entries from the Fieldwise library.", "small")]),
+      el("div", [el("strong", String(crops.length)), el("span", "Supported crops", "enc-stat-title"), el("p", "Cultivated crops from the Fieldwise library.", "small")]),
     ], "card enc-stat-card enc-stat-crops"),
     el("article", [
       el("span", [svgIcon(ICONS.area)], "enc-stat-icon"),
@@ -1053,6 +1374,7 @@ async function cropPage(view, isCurrent = () => true) {
   selectCrop(selectedKey, false);
   view.replaceChildren(intro, overviewStrip, gallery, detailHost);
 }
+
 function marketPage(view) {
   const pin = el("input");
   Object.assign(pin, {
@@ -1203,7 +1525,7 @@ function marketPage(view) {
       if (!q) {
         return [
           [el("strong", row.name, "mkt-crop-name")],
-          [el("span", "Unavailable", "mkt-price-unavail")],
+          [el("span", "Insufficient data", "mkt-price-unavail")],
           [el("span", "No matching local or state quote", "small")],
           ["—"],
           [el("span", "Missing quote", "mkt-badge is-muted")],
@@ -1244,7 +1566,7 @@ function marketPage(view) {
       const q = row.market;
       if (!q) {
         return el("article", [
-          el("div", [el("h3", row.name), el("span", "Unavailable", "mkt-badge is-muted")], "mkt-mcard-head"),
+          el("div", [el("h3", row.name), el("span", "Insufficient data", "mkt-badge is-muted")], "mkt-mcard-head"),
           note("No matching local district or state quote."),
         ], "mkt-mobile-card is-empty");
       }

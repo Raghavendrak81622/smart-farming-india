@@ -1,0 +1,872 @@
+{
+  "wheat": {
+    "source_id": "ipm_wheat",
+    "land": "Prepare a level, drained seedbed and use certified seed of a locally released bread-wheat variety.",
+    "sow": "Use row sowing and the local variety-specific seed rate.",
+    "harvest": "Harvest when the stand has matured and grain is firm.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Wheat aphid",
+        "kind": "Pest",
+        "signs": "Aphid colonies and honeydew on ears or foliage.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Yellow rust",
+        "kind": "Disease",
+        "signs": "Yellow powdery stripes along leaves.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "ragi": {
+    "source_id": "guide_ragi",
+    "land": "Prepare a fine seedbed. Direct sowing and a transplanted nursery are separate systems in the Tamil Nadu guide.",
+    "sow": "The rainfed reference uses line sowing with rows 22.5–30 cm apart. Confirm the variety and seed rate locally.",
+    "harvest": "Harvest mature brown earheads in stages because maturity can be uneven.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Stem borers",
+        "kind": "Pest",
+        "signs": "Drying centre shoots or feeding injury on young plants.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Blast",
+        "kind": "Disease",
+        "signs": "Spindle-shaped leaf lesions and infected necks or fingers.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ],
+    "watch_source_id": "reference_ragi_pests"
+  },
+  "jowar": {
+    "source_id": "ipm_sorghum",
+    "land": "Conserve seedbed moisture and use a variety matched to the local Kharif or Rabi system.",
+    "sow": "Line sow and thin to the stand recommended for the local grain variety.",
+    "harvest": "Harvest mature panicles and dry grain before storage.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Shoot fly",
+        "kind": "Pest",
+        "signs": "Dry central shoots in young seedlings.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Charcoal rot",
+        "kind": "Disease",
+        "signs": "Lodging and dark, weakened stalk tissues after flowering.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "bajra": {
+    "source_id": "ipm_pearlmillet",
+    "land": "Prepare a drained seedbed and select a locally released hybrid or composite.",
+    "sow": "Use timely line sowing and thin the stand according to the local package.",
+    "harvest": "Harvest mature dry earheads and dry grain before storage.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "White grubs",
+        "kind": "Pest",
+        "signs": "Root damage and wilting patches with grubs in the root zone.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Downy mildew",
+        "kind": "Disease",
+        "signs": "Leaf striping and abnormal leafy earheads.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "barley": {
+    "source_id": "ipm_barley",
+    "land": "Confirm the field preparation and grain or malting variety package with the local KVK.",
+    "sow": "A verified local seed rate and establishment method are required.",
+    "harvest": "Confirm grain maturity and the buyer’s grain-quality requirements.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Aphids",
+        "kind": "Pest",
+        "signs": "Colonies on leaves or ears with sap-feeding damage.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Yellow rust",
+        "kind": "Disease",
+        "signs": "Yellow powdery stripes on leaves.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "cowpea": {
+    "source_id": "guide_cowpea",
+    "land": "The Tamil Nadu grain-cowpea reference prepares fine tilth with beds and channels.",
+    "sow": "Use the grain-crop package. Vegetable and fodder cowpea use different harvest and stand requirements.",
+    "harvest": "Harvest mature dry pods for grain and dry seed for storage.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Aphids",
+        "kind": "Pest",
+        "signs": "Sap-feeding colonies and distorted new growth.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Cowpea aphid-borne mosaic",
+        "kind": "Disease",
+        "signs": "Yellow mosaic patches on leaves with weak growth.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ],
+    "watch_source_id": "reference_cowpea_pests"
+  },
+  "lentil": {
+    "source_id": "ipm_lentil",
+    "land": "Use a drained seedbed and rotate away from fields with recurring wilt.",
+    "sow": "Use healthy seed and the locally appropriate grain-lentil stand.",
+    "harvest": "Harvest when most pods mature and dry seed carefully.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Aphids",
+        "kind": "Pest",
+        "signs": "Colonies on growing tips, leaves or pods.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Fusarium wilt",
+        "kind": "Disease",
+        "signs": "Wilting plants and discoloured tissues near the stem base.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "fieldpea": {
+    "source_id": "ipm_pea",
+    "land": "Prepare a drained seedbed and select a grain-pea variety.",
+    "sow": "Confirm dry-grain seed rate and row spacing. Green vegetable peas have a different harvest basis.",
+    "harvest": "Harvest mature dry pods for grain.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Pea pod borer",
+        "kind": "Pest",
+        "signs": "Caterpillars and holes in developing pods.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Powdery mildew",
+        "kind": "Disease",
+        "signs": "White powdery growth on leaves, stems or pods.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "groundnut": {
+    "source_id": "ipm_groundnut",
+    "land": "Use a drained, friable seedbed so pegs and pods can develop.",
+    "sow": "Use healthy seed and a local bunch or spreading-variety package.",
+    "harvest": "Check pod and kernel maturity before lifting and dry pods safely.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Leaf miner",
+        "kind": "Pest",
+        "signs": "Leaf mines, webbing and folded or drying leaflets.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Leaf spot",
+        "kind": "Disease",
+        "signs": "Dark leaf spots and premature leaf fall.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "soybean": {
+    "source_id": "ipm_soyabean",
+    "land": "Use a drained seedbed and adequate establishment moisture.",
+    "sow": "The NIPHM reference uses 65–75 kg seed/ha, about 26.3–30.4 kg/acre, depending on seed size. Confirm the local variety.",
+    "harvest": "Harvest mature pods before excessive shattering and dry grain.",
+    "seed": "The NIPHM reference uses 65–75 kg seed/ha, about 26.3–30.4 kg/acre, depending on seed size. Confirm the local variety.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Stem fly",
+        "kind": "Pest",
+        "signs": "Damaged stems, weak plants or premature drying.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Rust",
+        "kind": "Disease",
+        "signs": "Rust-coloured pustules and premature leaf drop.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "sunflower": {
+    "source_id": "ipm_sunflower",
+    "land": "Use a drained field and rotate with other crops.",
+    "sow": "Confirm the locally recommended hybrid, stand and planting geometry.",
+    "harvest": "Harvest mature heads and dry the seed.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Head borer",
+        "kind": "Pest",
+        "signs": "Larvae feeding in flower heads and damaged seed.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Alternaria leaf spot",
+        "kind": "Disease",
+        "signs": "Dark leaf lesions that can merge and dry the leaf.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "mustard": {
+    "source_id": "ipm_mustard",
+    "land": "Prepare a fine, drained seedbed for the locally released mustard species and variety.",
+    "sow": "Use the Indian-mustard package for the selected variety. Rapeseed species have different calendars.",
+    "harvest": "Harvest mature pods before heavy shattering and dry the seed.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Mustard aphid",
+        "kind": "Pest",
+        "signs": "Dense colonies on flowering shoots and pods with honeydew.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "White rust",
+        "kind": "Disease",
+        "signs": "White raised pustules on foliage and malformed flower structures.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "sesame": {
+    "source_id": "ipm_sesame",
+    "land": "Prepare a drained fine seedbed and avoid standing water.",
+    "sow": "Use healthy seed and a local variety-specific stand.",
+    "harvest": "Harvest as capsules mature and dry them carefully to limit shattering.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Leaf webber or roller and capsule borer",
+        "kind": "Pest",
+        "signs": "Webbed leaves and feeding holes in capsules.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Phyllody",
+        "kind": "Disease",
+        "signs": "Flowers become leafy and normal capsule formation fails.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "castor": {
+    "source_id": "ipm_castor",
+    "land": "Use a drained field and rotate where wilt has occurred.",
+    "sow": "Confirm the locally adapted variety or hybrid and row geometry.",
+    "harvest": "Harvest mature capsule spikes in the appropriate pickings.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Castor semilooper",
+        "kind": "Pest",
+        "signs": "Caterpillars feeding on leaf blades.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Fusarium wilt",
+        "kind": "Disease",
+        "signs": "Wilting and discolouration of vascular tissue.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "cotton": {
+    "source_id": "ipm_cotton",
+    "land": "Prepare a drained field and select seed approved for the local cotton production system.",
+    "sow": "Spacing, seed rate and crop duration depend on the species and hybrid.",
+    "harvest": "Pick mature open bolls and keep harvested seed cotton clean and dry.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Pink bollworm",
+        "kind": "Pest",
+        "signs": "Damaged flowers or bolls with larvae feeding within.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Bacterial blight",
+        "kind": "Disease",
+        "signs": "Angular leaf spots and dark lesions on stems or bolls.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "sugarcane": {
+    "source_id": "ipm_sugarcane",
+    "land": "Use healthy planting material and prepare the field for drainage and the local planting system.",
+    "sow": "Confirm the sett or bud method and variety. Plant and ratoon crops need separate management.",
+    "harvest": "Harvest mature millable cane at the locally scheduled stage.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Early shoot borer",
+        "kind": "Pest",
+        "signs": "Dry central shoots and entry holes near the shoot base.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Red rot",
+        "kind": "Disease",
+        "signs": "Red internal stalk tissue with pale transverse patches.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "jute": {
+    "source_id": "ipm_jute",
+    "land": "Obtain the locally appropriate white- or tossa-jute package before field preparation.",
+    "sow": "Confirm the species, sowing method and stand locally.",
+    "harvest": "Confirm fibre maturity, retting water and retting method locally.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Stem weevil",
+        "kind": "Pest",
+        "signs": "Stem punctures, swelling or internal feeding injury.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Stem rot",
+        "kind": "Disease",
+        "signs": "Rotting or discoloured stems and dying plants.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "tobacco": {
+    "source_id": "ipm_tobacco",
+    "land": "Use healthy nursery plants and a field matched to the intended cured-leaf type.",
+    "sow": "Nursery density and transplant spacing require the local tobacco-type package.",
+    "harvest": "Harvest and cure leaves according to the selected leaf type and buyer specification.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Tobacco caterpillar",
+        "kind": "Pest",
+        "signs": "Egg masses, larvae and feeding damage on leaves.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Damping off",
+        "kind": "Disease",
+        "signs": "Seedlings collapse with rotting at the collar.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "tomato": {
+    "source_id": "ipm_tomato",
+    "land": "Raise healthy seedlings and prepare a drained field. Match support or staking to the variety.",
+    "sow": "Confirm transplant age, stand and seed requirement for the local variety.",
+    "harvest": "Pick fruit at the maturity stage needed for the intended market.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Gram pod borer",
+        "kind": "Pest",
+        "signs": "Caterpillars and bore holes in fruit.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Early blight",
+        "kind": "Disease",
+        "signs": "Concentric dark leaf spots, often starting on older foliage.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "onion": {
+    "source_id": "ipm_onion",
+    "land": "Use healthy nursery material and maintain field drainage.",
+    "sow": "Match the variety to the local day-length and season. Confirm seed and transplant requirements.",
+    "harvest": "Harvest mature bulbs and cure them before storage.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Onion thrips",
+        "kind": "Pest",
+        "signs": "Silvery streaks and feeding scars on leaves.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Purple blotch",
+        "kind": "Disease",
+        "signs": "Purple-centred lesions with leaf drying.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "potato": {
+    "source_id": "ipm_potato",
+    "land": "Use healthy certified seed tubers and prepare ridges with adequate drainage.",
+    "sow": "Confirm tuber size, spacing and seed-tuber requirement for the local variety.",
+    "harvest": "Harvest mature tubers, avoid injury and keep tubers covered from light.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Potato tuber moth",
+        "kind": "Pest",
+        "signs": "Mines or galleries in tubers and foliage.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Late blight",
+        "kind": "Disease",
+        "signs": "Rapidly expanding dark lesions and rotting foliage or tubers.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "chilli": {
+    "source_id": "ipm_chilli",
+    "land": "Raise healthy seedlings and prepare a drained field.",
+    "sow": "Confirm the dry-pod variety and transplant spacing. Fresh green chilli is a separate selling product.",
+    "harvest": "Harvest and dry pods according to the dry-chilli market specification.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Thrips",
+        "kind": "Pest",
+        "signs": "Leaf curling, scarring and distorted new growth.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Dieback and fruit rot",
+        "kind": "Disease",
+        "signs": "Dark fruit lesions and dying shoot tips.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "brinjal": {
+    "source_id": "ipm_brinjal",
+    "land": "Raise healthy seedlings and use a drained field.",
+    "sow": "Confirm the variety-specific transplant spacing and stand.",
+    "harvest": "Pick fruit at marketable maturity at regular intervals.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Fruit and shoot borer",
+        "kind": "Pest",
+        "signs": "Wilting shoots and plugged bore holes in fruit.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Little leaf",
+        "kind": "Disease",
+        "signs": "Abnormally small leaves and bushy, weak growth.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "mango": {
+    "source_id": "ipm_mango",
+    "land": "Use healthy, true-to-type grafts and plan drainage, orchard layout and access before planting.",
+    "sow": "Orchard spacing and pollinizer needs require a local variety package.",
+    "harvest": "Pick fruit at the maturity stage appropriate for the variety and market.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Mango hopper",
+        "kind": "Pest",
+        "signs": "Sap-feeding insects on panicles and sticky honeydew.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Anthracnose",
+        "kind": "Disease",
+        "signs": "Dark lesions on leaves, panicles or fruit.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "banana": {
+    "source_id": "ipm_banana",
+    "land": "Use healthy planting material and maintain drainage. Keep planting material free from weevils and nematodes.",
+    "sow": "Select the local cultivar and planting system before fixing spacing and plant population.",
+    "harvest": "Harvest physiologically mature bunches according to the cultivar and market.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Rhizome weevil",
+        "kind": "Pest",
+        "signs": "Tunnelling in the corm and weak or toppling plants.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Panama wilt",
+        "kind": "Disease",
+        "signs": "Yellowing and wilting with discoloured vascular tissues.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "papaya": {
+    "source_id": "ipm_papaya",
+    "land": "Use healthy seedlings and prepare a well-drained root zone.",
+    "sow": "Confirm variety, plant sex requirements and planting layout locally.",
+    "harvest": "Harvest fruit at the market maturity stage appropriate for the variety.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Papaya mealybug",
+        "kind": "Pest",
+        "signs": "White waxy colonies, honeydew and distorted growth.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Papaya ringspot",
+        "kind": "Disease",
+        "signs": "Mosaic foliage and ring-like markings on fruit.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "pomegranate": {
+    "source_id": "ipm_pomegranate",
+    "land": "Use healthy planting material and establish a drained orchard with access for inspection.",
+    "sow": "Confirm the local variety, training system and orchard spacing.",
+    "harvest": "Harvest mature fruit carefully and avoid rind injury.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "assured",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Anar butterfly",
+        "kind": "Pest",
+        "signs": "Bore holes, larvae or frass in damaged fruit.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Bacterial leaf and fruit spot",
+        "kind": "Disease",
+        "signs": "Dark water-soaked lesions and spotting on leaves or fruit.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  },
+  "coconut": {
+    "source_id": "ipm_coconut",
+    "land": "Use healthy, true-to-type seedlings and plan drainage and long-term water access.",
+    "sow": "Confirm the cultivar, spacing and nursery-to-field planting method locally.",
+    "harvest": "Harvest nuts at the maturity stage required for the selected product.",
+    "seed": "Insufficient data for a verified local seed or planting-material requirement. Confirm the selected variety and field system.",
+    "water_regime": "review",
+    "scope": "Paraphrased national crop-protection guidance. Cultivation rates and varieties require the local package.",
+    "watchlist": [
+      {
+        "name": "Rhinoceros beetle",
+        "kind": "Pest",
+        "signs": "Boring in the crown and characteristic cuts in opening leaves.",
+        "stage": "Inspect from establishment through the susceptible reproductive or harvest stage.",
+        "conditions": "Confirm field conditions and pest identification locally.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      },
+      {
+        "name": "Bud rot",
+        "kind": "Disease",
+        "signs": "Rotting central tissues and collapse of the unopened spear leaf.",
+        "stage": "Inspect at nursery or establishment and during subsequent crop growth.",
+        "conditions": "Check field history, drainage and signs on affected plants.",
+        "monitoring": "Inspect representative plants across the field and field edges. Confirm the species or diagnosis with the local KVK before treatment.",
+        "ipm": "Use healthy planting material, the locally recommended resistant variety where available, field sanitation and rotation where applicable. Preserve natural enemies.",
+        "image": null
+      }
+    ]
+  }
+}

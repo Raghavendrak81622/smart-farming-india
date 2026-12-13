@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldwise · Smart Farming India</title>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=bento170">
-<link rel="stylesheet" href="/assets/style.css?v=bento170">
-<script src="/assets/app.js?v=bento170" type="module"></script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=bento181">
+<link rel="stylesheet" href="/assets/style.css?v=bento181">
+<script src="/assets/app.js?v=bento181" type="module"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -137,34 +137,38 @@
           <input name="ph" type="number" min="0" max="14" step="any" placeholder="e.g. 6.5" required>
           <span class="nutrient-hint">Scale 0–14</span>
         </label>
-        <label class="nutrient-card nutrient-n">
-          <span class="nutrient-head"><span class="nutrient-abbr">N</span><span class="nutrient-extracted" data-extracted="n" hidden>Extracted</span></span>
-          <span class="nutrient-name">Nitrogen</span>
-          <input name="n" type="number" min="0" max="100000" step="any" placeholder="Enter reading" required>
-          <span class="nutrient-hint">Available nitrogen</span>
-        </label>
-        <label class="nutrient-card nutrient-p">
-          <span class="nutrient-head"><span class="nutrient-abbr">P</span><span class="nutrient-extracted" data-extracted="p" hidden>Extracted</span></span>
-          <span class="nutrient-name">Phosphorus</span>
-          <input name="p" type="number" min="0" max="100000" step="any" placeholder="Enter reading" required>
-          <span class="nutrient-hint">Available phosphorus</span>
-        </label>
-        <label class="nutrient-card nutrient-k">
-          <span class="nutrient-head"><span class="nutrient-abbr">K</span><span class="nutrient-extracted" data-extracted="k" hidden>Extracted</span></span>
-          <span class="nutrient-name">Potassium</span>
-          <input name="k" type="number" min="0" max="100000" step="any" placeholder="Enter reading" required>
-          <span class="nutrient-hint">Available potassium</span>
-        </label>
+        <div class="nutrient-card nutrient-n soil-reading">
+          <label>
+            <span class="nutrient-head"><span class="nutrient-abbr">N</span><span class="nutrient-extracted" data-extracted="n" hidden>Extracted</span></span>
+            <span class="nutrient-name">Nitrogen</span>
+            <input name="n" type="number" min="0" max="100000" step="any" placeholder="Enter reading">
+            <span class="nutrient-hint">Available nitrogen</span>
+          </label>
+        </div>
+        <div class="nutrient-card nutrient-p soil-reading">
+          <label>
+            <span class="nutrient-head"><span class="nutrient-abbr">P</span><span class="nutrient-extracted" data-extracted="p" hidden>Extracted</span></span>
+            <span class="nutrient-name">Phosphorus</span>
+            <input name="p" type="number" min="0" max="100000" step="any" placeholder="Enter reading">
+            <span class="nutrient-hint">Available phosphorus</span>
+          </label>
+        </div>
+        <div class="nutrient-card nutrient-k soil-reading">
+          <label>
+            <span class="nutrient-head"><span class="nutrient-abbr">K</span><span class="nutrient-extracted" data-extracted="k" hidden>Extracted</span></span>
+            <span class="nutrient-name">Potassium</span>
+            <input name="k" type="number" min="0" max="100000" step="any" placeholder="Enter reading">
+            <span class="nutrient-hint">Available potassium</span>
+          </label>
+        </div>
       </div>
       <div class="bento-subcard unit-row">
-        <label>Nutrient reporting units
-          <select name="nutrient_unit" aria-describedby="unit-note">
-            <option value="kg_ha">Available elemental N, P and K (kg/ha)</option>
-            <option value="other">Other or unknown units</option>
-          </select>
-        </label>
-        <p id="unit-note" class="small unit-note" data-unit="kg_ha">Supported unit: readings in kg/ha are evaluated directly against standard soil ranges. Values are never silently converted.</p>
+        <p class="small unit-note">Choose the unit printed on your report for each reading. The nutrient screen uses available elemental N, P and K in kg/ha. Values are never silently converted.</p>
+        <p class="small unit-note">Leave an unavailable nutrient blank. The plan will explain which soil checks are incomplete.</p>
       </div>
+      <details class="details soil-optional-details"><summary>Additional Soil Parameters (Optional)</summary><div id="optional-soil" class="fields three"></div></details>
+      <details class="details soil-optional-details"><summary>Micronutrients (Optional)</summary><div id="micro-soil" class="fields three"></div></details>
+      <section id="soil-review" class="details soil-review" aria-labelledby="soil-review-title" hidden></section>
     </fieldset>
     <fieldset data-step-panel="2" hidden>
       <legend>Growing conditions</legend><p class="field-intro">Tell us about water access, the soil in your field and your previous crop.</p>
@@ -210,9 +214,10 @@
       <div class="fields two conditions-bento">
         <label class="bento-subcard">Soil type<select name="soil_type"><option>Unknown</option><option>Sandy</option><option>Loamy</option><option>Clay</option><option>Red</option><option>Black</option><option>Alluvial</option><option>Laterite</option></select><span class="field-hint">Choose Unknown if soil classification is unavailable</span></label>
         <label class="bento-subcard">Previous crop (optional)<input name="previous_crop" maxlength="100" placeholder="e.g. Green gram"><span class="field-hint">Optional crop rotation context</span></label>
+        <label class="bento-subcard conditions-water-card">Available water reserve and supplemental supply (optional, mm for the crop cycle)<input name="available_water_mm" type="number" min="0" max="10000" step="any" placeholder="Leave blank if unknown"><span class="field-hint">Optional total stored soil moisture and supplemental irrigation in mm</span></label>
       </div>
     </fieldset>
-    <div class="wizard-actions"><button type="button" id="step-back" class="secondary" hidden>← Back</button><button type="button" id="step-next" hidden>Continue →</button><button type="submit" class="primary-submit">Compare crops <span aria-hidden="true">→</span></button></div>
+    <div class="wizard-actions"><button type="button" id="step-back" class="secondary" hidden>← Back</button><button type="button" id="step-next" hidden>Continue →</button><button id="compare-crops" type="submit" class="primary-submit">Compare crops <span aria-hidden="true">→</span></button></div>
     <p id="request-status" role="status"></p>
   </form>
   </section>

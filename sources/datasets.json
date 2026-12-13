@@ -1,0 +1,488 @@
+[
+  {
+    "id": "ecocrop",
+    "publisher": "FAO EcoCrop, distributed by UKCEH OpenCLIM",
+    "url": "https://raw.githubusercontent.com/OpenCLIM/ecocrop/f13577f4237604b15d85d8e43741714a2d1eb2d4/EcoCrop_DB.csv",
+    "format": "csv",
+    "license": "Distributor declares Open Government Licence. Credit FAO and OpenCLIM. Original database discontinued around 2015.",
+    "reference": "https://www.fao.org/geospatial/data-and-tools/data-portals/ecocrop/en"
+  },
+  {
+    "id": "ecocrop_dictionary",
+    "publisher": "UKCEH OpenCLIM",
+    "url": "https://raw.githubusercontent.com/OpenCLIM/ecocrop/f13577f4237604b15d85d8e43741714a2d1eb2d4/Ecocrop_variable_lookup.csv",
+    "format": "csv",
+    "license": "Open Government Licence, as declared by distributor",
+    "reference": "https://github.com/OpenCLIM/ecocrop"
+  },
+  {
+    "id": "ecocrop_provenance",
+    "publisher": "UKCEH OpenCLIM",
+    "url": "https://raw.githubusercontent.com/OpenCLIM/ecocrop/f13577f4237604b15d85d8e43741714a2d1eb2d4/README.md",
+    "format": "md",
+    "license": "Open Government Licence, as declared by distributor",
+    "reference": "https://github.com/OpenCLIM/ecocrop"
+  },
+  {
+    "id": "district_climate",
+    "publisher": "Priyanshu Priyank, derived from NASA POWER",
+    "url": "https://raw.githubusercontent.com/priyanshupriyank04/india-district-crop-dataset/50bcbc77cf0f0a47ab7c71d4398d33527c8d3fc6/data/processed/climate_features_district_year_season.csv",
+    "format": "csv",
+    "license": "CC BY 4.0 for derivative. Credit NASA POWER.",
+    "reference": "https://github.com/priyanshupriyank04/india-district-crop-dataset"
+  },
+  {
+    "id": "district_crosswalk",
+    "publisher": "Priyanshu Priyank",
+    "url": "https://raw.githubusercontent.com/priyanshupriyank04/india-district-crop-dataset/50bcbc77cf0f0a47ab7c71d4398d33527c8d3fc6/data/processed/district_crosswalk.csv",
+    "format": "csv",
+    "license": "CC BY 4.0",
+    "reference": "https://github.com/priyanshupriyank04/india-district-crop-dataset"
+  },
+  {
+    "id": "district_dictionary",
+    "publisher": "Priyanshu Priyank",
+    "url": "https://raw.githubusercontent.com/priyanshupriyank04/india-district-crop-dataset/50bcbc77cf0f0a47ab7c71d4398d33527c8d3fc6/data/DATA_DICTIONARY.csv",
+    "format": "csv",
+    "license": "CC BY 4.0",
+    "reference": "https://github.com/priyanshupriyank04/india-district-crop-dataset"
+  },
+  {
+    "id": "climate_transformation",
+    "publisher": "Priyanshu Priyank",
+    "url": "https://raw.githubusercontent.com/priyanshupriyank04/india-district-crop-dataset/50bcbc77cf0f0a47ab7c71d4398d33527c8d3fc6/scripts/build_climate_features.py",
+    "format": "txt",
+    "license": "MIT",
+    "reference": "https://github.com/priyanshupriyank04/india-district-crop-dataset"
+  },
+  {
+    "id": "district_provenance",
+    "publisher": "Priyanshu Priyank",
+    "url": "https://raw.githubusercontent.com/priyanshupriyank04/india-district-crop-dataset/50bcbc77cf0f0a47ab7c71d4398d33527c8d3fc6/README.md",
+    "format": "md",
+    "license": "CC BY 4.0",
+    "reference": "https://github.com/priyanshupriyank04/india-district-crop-dataset"
+  },
+  {
+    "id": "agricultural_statistics",
+    "publisher": "Directorate of Economics and Statistics, Government of India",
+    "url": "https://nccd.gov.in/uploads/Agricultural_Statisitcs_at_a_Glance_2024_25_11da3cd37d.pdf",
+    "format": "pdf",
+    "license": "Public government reference. No separate redistribution grant verified in the publication.",
+    "reference": "https://desagri.gov.in/"
+  },
+  {
+    "id": "ipm_index",
+    "publisher": "National Institute of Plant Health Management, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages.html",
+    "format": "html",
+    "license": "Public extension reference. No separate redistribution grant verified.",
+    "reference": "https://niphm.gov.in/"
+  },
+  {
+    "id": "ipm_banana",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Banana.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_blackgramandgreengram",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/BlackgramandGreengram.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_brinjal",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Brinjal.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_castor",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Castor.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_chickpea",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Chickpea.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_chilli",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Chilli.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_coconut",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Coconut.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_cotton",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Cotton.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_groundnut",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Groundnut.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_lentil",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Lentil.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_maize",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Maize.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_mango",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Mango.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_onion",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Onion.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_papaya",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Papaya.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_pea",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Pea.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_pearlmillet",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Pearlmillet.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_pomegranate",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Pomegranate.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_potato",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Potato.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_mustard",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Mustard.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_redgram",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Redgram.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_rice",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Rice.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_sesame",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Sesame.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_sorghum",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Sorghum.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_soyabean",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Soyabean.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_sugarcane",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Sugarcane.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_sunflower",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Sunflower.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_tobacco",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Tobacco.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_tomato",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Tomato.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "ipm_wheat",
+    "publisher": "NIPHM and Directorate of Plant Protection, Quarantine and Storage, Government of India",
+    "url": "https://niphm.gov.in/IPMPackages/Wheat.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://niphm.gov.in/IPMPackages.html"
+  },
+  {
+    "id": "guide_ragi",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/agriculture/CropProduction/Millets/millets_ragi.html",
+    "format": "html",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://agritech.tnau.ac.in/agriculture/CropProduction/Millets/millets_ragi.html"
+  },
+  {
+    "id": "guide_cowpea",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/agriculture/pulses_cowpea.html",
+    "format": "html",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://agritech.tnau.ac.in/agriculture/pulses_cowpea.html"
+  },
+  {
+    "id": "ragi_disease",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_ragi.html",
+    "format": "html",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop%20diseases_cereals_ragi.html"
+  },
+  {
+    "id": "icar_rabi",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://icar.gov.in/sites/default/files/2022-09/Rabi-Agro-Advisory-2021-22_0.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://www.icar.gov.in/sites/default/files/2022-09/Rabi-Agro-Advisory-2021-22_0.pdf",
+    "optional": true
+  },
+  {
+    "id": "guide_horticulture",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://tnau.ac.in/site/research/wp-content/uploads/sites/60/2020/02/Horticulture-CPG-2020.pdf",
+    "format": "pdf",
+    "license": "Public extension reference. No separate redistribution licence verified.",
+    "reference": "https://tnau.ac.in/site/research/wp-content/uploads/sites/60/2020/02/Horticulture-CPG-2020.pdf"
+  },
+  {
+    "id": "nasa_check_raichur",
+    "publisher": "NASA POWER",
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,RH2M,PRECTOTCORR&community=AG&longitude=76.90094031686934&latitude=16.054741709162585&start=2010&end=2011&format=JSON",
+    "format": "json",
+    "license": "Public NASA data. Attribute NASA POWER.",
+    "reference": "https://power.larc.nasa.gov/docs/",
+    "district_key": "29_559"
+  },
+  {
+    "id": "nasa_check_ludhiana",
+    "publisher": "NASA POWER",
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,RH2M,PRECTOTCORR&community=AG&longitude=75.82718465295903&latitude=30.789419078777517&start=2010&end=2011&format=JSON",
+    "format": "json",
+    "license": "Public NASA data. Attribute NASA POWER.",
+    "reference": "https://power.larc.nasa.gov/docs/",
+    "district_key": "03_041"
+  },
+  {
+    "id": "nasa_check_jaipur",
+    "publisher": "NASA POWER",
+    "url": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=T2M,RH2M,PRECTOTCORR&community=AG&longitude=75.74677684510124&latitude=27.15052665897818&start=2010&end=2011&format=JSON",
+    "format": "json",
+    "license": "Public NASA data. Attribute NASA POWER.",
+    "reference": "https://power.larc.nasa.gov/docs/",
+    "district_key": "08_110"
+  },
+  {
+    "id": "ipm_barley",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://iiwbr.org.in/bn/",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://iiwbr.org.in/bn/"
+  },
+  {
+    "id": "ipm_jute",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/48734",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://epubs.icar.org.in/index.php/IndFarm/article/view/48734"
+  },
+  {
+    "id": "jute_practices",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://icar.org.in/sites/default/files/inline-files/crop-management-AR-2014-15_0.pdf",
+    "format": "pdf",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://icar.org.in/sites/default/files/inline-files/crop-management-AR-2014-15_0.pdf"
+  },
+  {
+    "id": "crop_water",
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/s2022e/s2022e02.htm",
+    "format": "html",
+    "license": "FAO publication. Public reference with attribution.",
+    "reference": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "validation_pau_wheat",
+    "publisher": "Punjab Agricultural University",
+    "url": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&intID=6993",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&intID=6993",
+    "validation_only": true
+  },
+  {
+    "id": "validation_icar_soybean",
+    "publisher": "ICAR National Soybean Research Institute",
+    "url": "https://icar-nsri.res.in/pdfdoc/AicrpsAR2023-24.pdf",
+    "format": "pdf",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://icar-nsri.res.in/pdfdoc/AicrpsAR2023-24.pdf",
+    "validation_only": true,
+    "optional": true
+  },
+  {
+    "id": "validation_icar_dhar",
+    "publisher": "ICAR CRIDA",
+    "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP22-Dhar-26.6.2012.pdf",
+    "format": "pdf",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://icar-crida.res.in/CP/madhya%20pradesh/MP22-Dhar-26.6.2012.pdf",
+    "validation_only": true
+  },
+  {
+    "id": "reference_soybean_soil",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/horticulture/horti_vegetables_soybean.html",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://agritech.tnau.ac.in/horticulture/horti_vegetables_soybean.html",
+    "validation_only": false,
+    "optional": true
+  },
+  {
+    "id": "reference_ragi_pests",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/expert_system/ragi/faqs.html",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://agritech.tnau.ac.in/expert_system/ragi/faqs.html",
+    "validation_only": false
+  },
+  {
+    "id": "reference_cowpea_pests",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://ccari.res.in/dss/cowpea.html",
+    "format": "html",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://ccari.res.in/dss/cowpea.html",
+    "validation_only": false
+  },
+  {
+    "id": "validation_icar_jaipur",
+    "publisher": "Indian Council of Agricultural Research",
+    "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Rajastan%20(Pdf)/RAU,%20Bikaner/RAJ1-Jaipur%203.2.2011.pdf",
+    "format": "pdf",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Rajastan%20(Pdf)/RAU,%20Bikaner/RAJ1-Jaipur%203.2.2011.pdf",
+    "validation_only": true
+  },
+  {
+    "id": "reference_soybean_india",
+    "publisher": "National Skill Development Corporation, Agriculture Skill Council of India",
+    "url": "https://www.nsdcindia.org/scmp/assets/image/1913597640-20_SoybeanProductionTechnology_preview.pdf",
+    "format": "pdf",
+    "license": "Public institutional reference. No separate redistribution licence verified.",
+    "reference": "https://www.nsdcindia.org/scmp/assets/image/1913597640-20_SoybeanProductionTechnology_preview.pdf",
+    "optional": true
+  }
+]

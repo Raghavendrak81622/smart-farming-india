@@ -1,0 +1,530 @@
+[
+  {
+    "id": "F01",
+    "pin": "141001",
+    "reported_state": "Punjab",
+    "acres": 2,
+    "season": "Rabi",
+    "ph": 6.8,
+    "soil_type": "Loamy",
+    "irrigation": "Irrigated",
+    "n": 300,
+    "p": 30,
+    "k": 180,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F02",
+    "pin": "302001",
+    "reported_state": "Rajasthan",
+    "acres": 3,
+    "season": "Kharif",
+    "ph": 6.8,
+    "soil_type": "Sandy",
+    "irrigation": "Rainfed",
+    "n": 300,
+    "p": 30,
+    "k": 180,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F03",
+    "pin": "454001",
+    "reported_state": "Madhya Pradesh",
+    "acres": 4,
+    "season": "Kharif",
+    "ph": 6.8,
+    "soil_type": "Black",
+    "irrigation": "Rainfed",
+    "n": 300,
+    "p": 30,
+    "k": 180,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F04",
+    "pin": "584123",
+    "reported_state": "Karnataka",
+    "acres": 5,
+    "season": "Rabi",
+    "ph": 6.8,
+    "soil_type": "Black",
+    "irrigation": "Rainfed",
+    "n": 300,
+    "p": 30,
+    "k": 180,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F05",
+    "pin": "585101",
+    "reported_state": "Karnataka",
+    "acres": 6,
+    "season": "Kharif",
+    "ph": 6.8,
+    "soil_type": "Red",
+    "irrigation": "Rainfed",
+    "n": 300,
+    "p": 30,
+    "k": 180,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F06",
+    "pin": "440001",
+    "reported_state": "Maharashtra",
+    "acres": 2,
+    "season": "Zaid",
+    "ph": 7.5,
+    "soil_type": "Loamy",
+    "irrigation": "Partially irrigated",
+    "n": null,
+    "p": null,
+    "k": null,
+    "nutrient_units": null
+  },
+  {
+    "id": "F07",
+    "pin": "226001",
+    "reported_state": "Uttar Pradesh",
+    "acres": 3,
+    "season": "Kharif",
+    "ph": 8.0,
+    "soil_type": "Black",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 8,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F08",
+    "pin": "500001",
+    "reported_state": "Telangana",
+    "acres": 4,
+    "season": "Rabi",
+    "ph": 5.0,
+    "soil_type": "Red",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 8,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F09",
+    "pin": "560001",
+    "reported_state": "Karnataka",
+    "acres": 5,
+    "season": "Zaid",
+    "ph": 5.5,
+    "soil_type": "Sandy",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 20,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F10",
+    "pin": "751001",
+    "reported_state": "Odisha",
+    "acres": 6,
+    "season": "Kharif",
+    "ph": 6.0,
+    "soil_type": "Clay",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 20,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F11",
+    "pin": "141001",
+    "reported_state": "Punjab",
+    "acres": 2,
+    "season": "Rabi",
+    "ph": 6.5,
+    "soil_type": "Loamy",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 35,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F12",
+    "pin": "302001",
+    "reported_state": "Rajasthan",
+    "acres": 3,
+    "season": "Zaid",
+    "ph": 7.0,
+    "soil_type": "Black",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 35,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F13",
+    "pin": "452001",
+    "reported_state": "Madhya Pradesh",
+    "acres": 4,
+    "season": "Kharif",
+    "ph": 7.5,
+    "soil_type": "Red",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 8,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F14",
+    "pin": "781001",
+    "reported_state": "Assam",
+    "acres": 5,
+    "season": "Rabi",
+    "ph": 8.0,
+    "soil_type": "Sandy",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 8,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F15",
+    "pin": "641001",
+    "reported_state": "Tamil Nadu",
+    "acres": 6,
+    "season": "Zaid",
+    "ph": 5.0,
+    "soil_type": "Clay",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 20,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F16",
+    "pin": "440001",
+    "reported_state": "Maharashtra",
+    "acres": 2,
+    "season": "Kharif",
+    "ph": 5.5,
+    "soil_type": "Loamy",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 20,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F17",
+    "pin": "226001",
+    "reported_state": "Uttar Pradesh",
+    "acres": 3,
+    "season": "Rabi",
+    "ph": 6.0,
+    "soil_type": "Black",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 35,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F18",
+    "pin": "500001",
+    "reported_state": "Telangana",
+    "acres": 4,
+    "season": "Zaid",
+    "ph": 6.5,
+    "soil_type": "Red",
+    "irrigation": "Partially irrigated",
+    "n": null,
+    "p": null,
+    "k": null,
+    "nutrient_units": null
+  },
+  {
+    "id": "F19",
+    "pin": "560001",
+    "reported_state": "Karnataka",
+    "acres": 5,
+    "season": "Kharif",
+    "ph": 7.0,
+    "soil_type": "Sandy",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 8,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F20",
+    "pin": "751001",
+    "reported_state": "Odisha",
+    "acres": 6,
+    "season": "Rabi",
+    "ph": 7.5,
+    "soil_type": "Clay",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 8,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F21",
+    "pin": "141001",
+    "reported_state": "Punjab",
+    "acres": 2,
+    "season": "Zaid",
+    "ph": 8.0,
+    "soil_type": "Loamy",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 20,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F22",
+    "pin": "302001",
+    "reported_state": "Rajasthan",
+    "acres": 3,
+    "season": "Kharif",
+    "ph": 5.0,
+    "soil_type": "Black",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 20,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F23",
+    "pin": "452001",
+    "reported_state": "Madhya Pradesh",
+    "acres": 4,
+    "season": "Rabi",
+    "ph": 5.5,
+    "soil_type": "Red",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 35,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F24",
+    "pin": "781001",
+    "reported_state": "Assam",
+    "acres": 5,
+    "season": "Zaid",
+    "ph": 6.0,
+    "soil_type": "Sandy",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 35,
+    "k": 150,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F25",
+    "pin": "641001",
+    "reported_state": "Tamil Nadu",
+    "acres": 6,
+    "season": "Kharif",
+    "ph": 6.5,
+    "soil_type": "Clay",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 8,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F26",
+    "pin": "440001",
+    "reported_state": "Maharashtra",
+    "acres": 2,
+    "season": "Rabi",
+    "ph": 7.0,
+    "soil_type": "Loamy",
+    "irrigation": "Irrigated",
+    "n": 150,
+    "p": 8,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F27",
+    "pin": "226001",
+    "reported_state": "Uttar Pradesh",
+    "acres": 3,
+    "season": "Zaid",
+    "ph": 7.5,
+    "soil_type": "Black",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 20,
+    "k": 300,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F28",
+    "pin": "500001",
+    "reported_state": "Telangana",
+    "acres": 4,
+    "season": "Kharif",
+    "ph": 8.0,
+    "soil_type": "Red",
+    "irrigation": "Rainfed",
+    "n": 70,
+    "p": 20,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  },
+  {
+    "id": "F29",
+    "pin": "560001",
+    "reported_state": "Karnataka",
+    "acres": 5,
+    "season": "Rabi",
+    "ph": 5.0,
+    "soil_type": "Sandy",
+    "irrigation": "Irrigated",
+    "n": null,
+    "p": null,
+    "k": null,
+    "nutrient_units": null
+  },
+  {
+    "id": "F30",
+    "pin": "751001",
+    "reported_state": "Odisha",
+    "acres": 6,
+    "season": "Zaid",
+    "ph": 5.5,
+    "soil_type": "Clay",
+    "irrigation": "Partially irrigated",
+    "n": 300,
+    "p": 35,
+    "k": 80,
+    "nutrient_units": {
+      "n": "kg/ha",
+      "p": "kg/ha",
+      "k": "kg/ha"
+    }
+  }
+]

@@ -1,0 +1,716 @@
+[
+  {
+    "id": "rice",
+    "name": "Rice / paddy",
+    "category": "cereal",
+    "ecocrop_code": 1574,
+    "scientific_name": "Oryza sativa",
+    "production_names": [
+      "Rice"
+    ],
+    "market_names": [
+      "Rice"
+    ],
+    "harvest_basis": "Reported rice, paddy or milled basis unverified",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_rice",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": false,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "category": "cereal",
+    "ecocrop_code": 2114,
+    "scientific_name": "Triticum aestivum",
+    "production_names": [
+      "Wheat"
+    ],
+    "market_names": [
+      "Wheat"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_wheat",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "maize",
+    "name": "Maize",
+    "category": "cereal",
+    "ecocrop_code": 238663,
+    "scientific_name": "Zea mays ssp. mays",
+    "production_names": [
+      "Maize"
+    ],
+    "market_names": [
+      "Maize"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_maize",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 500,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "ragi",
+    "name": "Ragi / finger millet",
+    "category": "cereal",
+    "ecocrop_code": 5657,
+    "scientific_name": "Eleusine coracana ssp. coracana",
+    "production_names": [
+      "Ragi"
+    ],
+    "market_names": [
+      "Ragi (Finger Millet)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "guide_ragi",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "jowar",
+    "name": "Jowar / sorghum",
+    "category": "cereal",
+    "ecocrop_code": 48747,
+    "scientific_name": "Sorghum bicolor",
+    "production_names": [
+      "Jowar"
+    ],
+    "market_names": [
+      "Jowar(Sorghum)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_sorghum",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "bajra",
+    "name": "Bajra / pearl millet",
+    "category": "cereal",
+    "ecocrop_code": 8418,
+    "scientific_name": "Pennisetum glaucum",
+    "production_names": [
+      "Bajra"
+    ],
+    "market_names": [
+      "Bajra(Pearl Millet/Cumbu)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_pearlmillet",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "category": "cereal",
+    "ecocrop_code": 1232,
+    "scientific_name": "Hordeum vulgare",
+    "production_names": [
+      "Barley"
+    ],
+    "market_names": [
+      "Barley (Jau)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_barley",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "chickpea",
+    "name": "Chickpea",
+    "category": "pulse",
+    "ecocrop_code": 2479,
+    "scientific_name": "Cicer arietinum",
+    "production_names": [
+      "Gram"
+    ],
+    "market_names": [
+      "Bengal Gram (Gram)(Whole)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_chickpea",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "pigeonpeas",
+    "name": "Pigeon pea",
+    "category": "pulse",
+    "ecocrop_code": 576,
+    "scientific_name": "Cajanus cajan",
+    "production_names": [
+      "Arhar/Tur"
+    ],
+    "market_names": [
+      "Arhar (Tur/Red Gram)(Whole)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_redgram",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "mungbean",
+    "name": "Green gram",
+    "category": "pulse",
+    "ecocrop_code": 2150,
+    "scientific_name": "Vigna radiata",
+    "production_names": [
+      "Moong(Green Gram)"
+    ],
+    "market_names": [
+      "Green Gram (Moong)(Whole)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_blackgramandgreengram",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "blackgram",
+    "name": "Black gram",
+    "category": "pulse",
+    "ecocrop_code": 2149,
+    "scientific_name": "Vigna mungo",
+    "production_names": [
+      "Urad"
+    ],
+    "market_names": [
+      "Black Gram (Urd Beans)(Whole)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_blackgramandgreengram",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "cowpea",
+    "name": "Cowpea (grain)",
+    "category": "pulse",
+    "ecocrop_code": 2153,
+    "scientific_name": "Vigna unguiculata",
+    "production_names": [
+      "Cowpea(Lobia)"
+    ],
+    "market_names": [
+      "Cowpea (Lobia/Karamani)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "guide_cowpea",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "lentil",
+    "name": "Lentil",
+    "category": "pulse",
+    "ecocrop_code": 7209,
+    "scientific_name": "Lens culinaris",
+    "production_names": [
+      "Masoor"
+    ],
+    "market_names": [
+      "Lentil (Masur)(Whole)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_lentil",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "fieldpea",
+    "name": "Field pea (grain)",
+    "category": "pulse",
+    "ecocrop_code": 1721,
+    "scientific_name": "Pisum sativum",
+    "production_names": [],
+    "market_names": [
+      "Peas(Dry)"
+    ],
+    "harvest_basis": "grain",
+    "mass_yield_supported": false,
+    "ipm_source": "ipm_pea",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": false,
+    "cycle_water_min_mm": 350,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "groundnut",
+    "name": "Groundnut (in shell)",
+    "category": "oilseed",
+    "ecocrop_code": 2199,
+    "scientific_name": "Arachis hypogaea",
+    "production_names": [
+      "Groundnut"
+    ],
+    "market_names": [
+      "Groundnut"
+    ],
+    "harvest_basis": "in-shell pods",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_groundnut",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 500,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "soybean",
+    "name": "Soybean",
+    "category": "oilseed",
+    "ecocrop_code": 1150,
+    "scientific_name": "Glycine max",
+    "production_names": [
+      "Soyabean"
+    ],
+    "market_names": [
+      "Soyabean"
+    ],
+    "harvest_basis": "seed",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_soyabean",
+    "multi_year": false,
+    "perennial": false,
+    "legume": true,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 450,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "category": "oilseed",
+    "ecocrop_code": 1191,
+    "scientific_name": "Helianthus annuus",
+    "production_names": [
+      "Sunflower"
+    ],
+    "market_names": [
+      "Sunflower"
+    ],
+    "harvest_basis": "seed",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_sunflower",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 600,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "mustard",
+    "name": "Mustard (Indian mustard reference)",
+    "category": "oilseed",
+    "ecocrop_code": 548,
+    "scientific_name": "Brassica juncea",
+    "production_names": [
+      "Rapeseed &Mustard"
+    ],
+    "market_names": [
+      "Mustard"
+    ],
+    "harvest_basis": "mixed rapeseed/mustard group",
+    "mass_yield_supported": false,
+    "ipm_source": "ipm_mustard",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": false,
+    "species_limitation": "The environmental reference represents the named species or composite. Regional production records do not separate species and varieties."
+  },
+  {
+    "id": "sesame",
+    "name": "Sesame",
+    "category": "oilseed",
+    "ecocrop_code": 1937,
+    "scientific_name": "Sesamum indicum",
+    "production_names": [
+      "Sesamum"
+    ],
+    "market_names": [
+      "Sesamum(Sesame,Gingelly,Til)"
+    ],
+    "harvest_basis": "seed",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_sesame",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "castor",
+    "name": "Castor",
+    "category": "oilseed",
+    "ecocrop_code": 1866,
+    "scientific_name": "Ricinus communis",
+    "production_names": [
+      "Castor Seed"
+    ],
+    "market_names": [
+      "Castor Seed"
+    ],
+    "harvest_basis": "seed",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_castor",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton (upland cotton reference)",
+    "category": "commercial",
+    "ecocrop_code": 1160,
+    "scientific_name": "Gossypium hirsutum",
+    "production_names": [
+      "Cotton(Lint)"
+    ],
+    "market_names": [
+      "Cotton"
+    ],
+    "harvest_basis": "lint, source unit unverified",
+    "mass_yield_supported": false,
+    "ipm_source": "ipm_cotton",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": false,
+    "species_limitation": "The environmental reference represents the named species or composite. Regional production records do not separate species and varieties.",
+    "cycle_water_min_mm": 700,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "sugarcane",
+    "name": "Sugarcane",
+    "category": "commercial",
+    "ecocrop_code": 1884,
+    "scientific_name": "Saccharum officinarum",
+    "production_names": [
+      "Sugarcane"
+    ],
+    "market_names": [
+      "Sugarcane"
+    ],
+    "harvest_basis": "fresh cane",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_sugarcane",
+    "multi_year": true,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 1500,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "jute",
+    "name": "Jute (white jute reference)",
+    "category": "commercial",
+    "ecocrop_code": 4849,
+    "scientific_name": "Corchorus capsularis",
+    "production_names": [
+      "Jute"
+    ],
+    "market_names": [
+      "Jute"
+    ],
+    "harvest_basis": "fibre, source unit unverified",
+    "mass_yield_supported": false,
+    "ipm_source": "ipm_jute",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": false,
+    "species_limitation": "The environmental reference represents the named species or composite. Regional production records do not separate species and varieties."
+  },
+  {
+    "id": "tobacco",
+    "name": "Tobacco",
+    "category": "commercial",
+    "ecocrop_code": 1534,
+    "scientific_name": "Nicotiana tabacum",
+    "production_names": [
+      "Tobacco"
+    ],
+    "market_names": [
+      "Tobacco"
+    ],
+    "harvest_basis": "cured leaf",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_tobacco",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "category": "vegetable",
+    "ecocrop_code": 1379,
+    "scientific_name": "Lycopersicon esculentum",
+    "production_names": [
+      "Tomato"
+    ],
+    "market_names": [
+      "Tomato"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_tomato",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 400,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "category": "vegetable",
+    "ecocrop_code": 364,
+    "scientific_name": "Allium cepa",
+    "production_names": [
+      "Onion"
+    ],
+    "market_names": [
+      "Onion"
+    ],
+    "harvest_basis": "bulb",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_onion",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 350,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "category": "vegetable",
+    "ecocrop_code": 1971,
+    "scientific_name": "Solanum tuberosum",
+    "production_names": [
+      "Potato"
+    ],
+    "market_names": [
+      "Potato"
+    ],
+    "harvest_basis": "tuber",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_potato",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 500,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "chilli",
+    "name": "Chilli (dry pods)",
+    "category": "vegetable",
+    "ecocrop_code": 618,
+    "scientific_name": "Capsicum annuum",
+    "production_names": [
+      "Dry Chillies"
+    ],
+    "market_names": [
+      "Dry Chillies"
+    ],
+    "harvest_basis": "dried pods",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_chilli",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true,
+    "cycle_water_min_mm": 600,
+    "water_source": "https://www.fao.org/4/s2022e/s2022e02.htm"
+  },
+  {
+    "id": "brinjal",
+    "name": "Brinjal",
+    "category": "vegetable",
+    "ecocrop_code": 1965,
+    "scientific_name": "Solanum melongena",
+    "production_names": [
+      "Brinjal"
+    ],
+    "market_names": [
+      "Brinjal"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_brinjal",
+    "multi_year": false,
+    "perennial": false,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "category": "fruit",
+    "ecocrop_code": 1416,
+    "scientific_name": "Mangifera indica",
+    "production_names": [
+      "Mango"
+    ],
+    "market_names": [
+      "Mango"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_mango",
+    "multi_year": true,
+    "perennial": true,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "banana",
+    "name": "Banana (Musa composite reference)",
+    "category": "fruit",
+    "ecocrop_code": 2483,
+    "scientific_name": "Musa sp.",
+    "production_names": [
+      "Banana"
+    ],
+    "market_names": [
+      "Banana"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_banana",
+    "multi_year": true,
+    "perennial": true,
+    "legume": false,
+    "financial_basis_supported": true,
+    "species_limitation": "The environmental reference represents the named species or composite. Regional production records do not separate species and varieties."
+  },
+  {
+    "id": "papaya",
+    "name": "Papaya",
+    "category": "fruit",
+    "ecocrop_code": 630,
+    "scientific_name": "Carica papaya",
+    "production_names": [
+      "Papaya"
+    ],
+    "market_names": [
+      "Papaya"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_papaya",
+    "multi_year": true,
+    "perennial": true,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "category": "fruit",
+    "ecocrop_code": 1829,
+    "scientific_name": "Punica granatum",
+    "production_names": [
+      "Pome Granet"
+    ],
+    "market_names": [
+      "Pomegranate"
+    ],
+    "harvest_basis": "fresh fruit",
+    "mass_yield_supported": true,
+    "ipm_source": "ipm_pomegranate",
+    "multi_year": true,
+    "perennial": true,
+    "legume": false,
+    "financial_basis_supported": true
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut",
+    "category": "plantation",
+    "ecocrop_code": 744,
+    "scientific_name": "Cocos nucifera",
+    "production_names": [
+      "Coconut"
+    ],
+    "market_names": [
+      "Coconut"
+    ],
+    "harvest_basis": "nuts, source unit unverified",
+    "mass_yield_supported": false,
+    "ipm_source": "ipm_coconut",
+    "multi_year": true,
+    "perennial": true,
+    "legume": false,
+    "financial_basis_supported": false
+  }
+]
