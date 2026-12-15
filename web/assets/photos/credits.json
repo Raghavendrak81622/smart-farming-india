@@ -1,10 +1,11 @@
 {
   "pigeonpeas": {
-    "title": "Cajanus cajan Blanco1.167-cropped.jpg",
-    "author": "Francisco Manuel Blanco (O.S.A.)",
-    "source": "https://commons.wikimedia.org/wiki/File:Cajanus_cajan_Blanco1.167-cropped.jpg",
-    "license": "Public domain",
-    "license_url": ""
+    "title": "Arhar crop (Pigeon pea) in village Bahga, Punjab.jpg",
+    "author": "Sarbjit Bahga",
+    "source": "https://commons.wikimedia.org/wiki/File:Arhar_crop_(Pigeon_pea)_in_village_Bahga,_Punjab.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261202b"
   },
   "fall-armyworm": {
     "title": "Spodoptera frugiperda.jpg",
@@ -28,11 +29,19 @@
     "license_url": ""
   },
   "rice": {
-    "title": "20201102.Hengnan.Hybrid rice Sanyou-1.6.jpg",
-    "author": "China News Service",
-    "source": "https://commons.wikimedia.org/wiki/File:20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0"
+    "title": "Paddy crop near Malkapuram, Eluru.jpg",
+    "author": "iMahesh",
+    "source": "https://commons.wikimedia.org/wiki/File:Paddy_crop_near_Malkapuram,_Eluru.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261202b"
+  },
+  "rice-hero": {
+    "title": "Mature Rice (India) by Augustus Binu.jpg",
+    "author": "Augustus Binu",
+    "source": "https://commons.wikimedia.org/wiki/File:Mature_Rice_(India)_by_Augustus_Binu.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "maize": {
     "title": "Wiki Maize.jpg",
@@ -41,26 +50,37 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "chickpea": {
-    "title": "Chickpea BNC.jpg",
-    "author": "Prathyush Thomas",
-    "source": "https://commons.wikimedia.org/wiki/File:Chickpea_BNC.jpg",
+  "maize-field": {
+    "title": "A growing maize plantation.jpg",
+    "author": "Ozavize1",
+    "source": "https://commons.wikimedia.org/wiki/File:A_growing_maize_plantation.jpg",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261202b"
+  },
+  "chickpea": {
+    "title": "Chanakah (Sanskrit- चणकः) (4218516670).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "source": "https://commons.wikimedia.org/wiki/File:Chanakah_(Sanskrit-_%E0%A4%9A%E0%A4%A3%E0%A4%95%E0%A4%83)_(4218516670).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "v": "20261202b"
   },
   "mungbean": {
-    "title": "Mung beans (Vigna radiata).jpg",
-    "author": "Ivar Leidus",
-    "source": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "title": "Pachai Payaru (Tamil- பச்சைப்பயறு) (3822582375).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "source": "https://commons.wikimedia.org/wiki/File:Pachai_Payaru_(Tamil-_%E0%AE%AA%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AF%E0%AE%B1%E0%AF%81)_(3822582375).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "v": "20261202b"
   },
   "blackgram": {
-    "title": "Black gram.jpg",
-    "author": "Sanjay Acharya",
-    "source": "https://commons.wikimedia.org/wiki/File:Black_gram.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "title": "Black gram field, Maravanthe.jpg",
+    "author": "Rohan Pinto",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_gram_field,_Maravanthe.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261202b"
   },
   "stem-borer": {
     "title": "Rice yellow stem borer.jpg",
@@ -68,5 +88,229 @@
     "source": "https://commons.wikimedia.org/wiki/File:Rice_yellow_stem_borer.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "wheat": {
+    "title": "Wheat Field Crop.jpg",
+    "author": "HANUMAN JATAV",
+    "source": "https://commons.wikimedia.org/wiki/File:Wheat_Field_Crop.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "ragi": {
+    "title": "Finger Millet Field at Peddamunagalachedu Village.jpg",
+    "author": "Kavali Chandrakanth KCK",
+    "source": "https://commons.wikimedia.org/wiki/File:Finger_Millet_Field_at_Peddamunagalachedu_Village.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "jowar": {
+    "title": "Sorghum crop Chinawal 04.jpg",
+    "author": "ABHIJEET",
+    "source": "https://commons.wikimedia.org/wiki/File:Sorghum_crop_Chinawal_04.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "bajra": {
+    "title": "Pearl millet - Pennisetum glaucum.jpg",
+    "author": "Shanmugamp7",
+    "source": "https://commons.wikimedia.org/wiki/File:Pearl_millet_-_Pennisetum_glaucum.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "barley": {
+    "title": "Champ d'Orge carrée (Hordeum vulgare).jpg",
+    "author": "JackyM59",
+    "source": "https://commons.wikimedia.org/wiki/File:Champ_d%27Orge_carr%C3%A9e_(Hordeum_vulgare).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "lentil": {
+    "title": "Lentil plants.jpg",
+    "author": "ChriKo",
+    "source": "https://commons.wikimedia.org/wiki/File:Lentil_plants.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "fieldpea": {
+    "title": "Large field with pea crop, Camowen - geograph.org.uk - 7558508.jpg",
+    "author": "Kenneth Allen",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_field_with_pea_crop,_Camowen_-_geograph.org.uk_-_7558508.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "v": "20261214a"
+  },
+  "groundnut": {
+    "title": "Ground nut field .jpg",
+    "author": "Shanmugamp7",
+    "source": "https://commons.wikimedia.org/wiki/File:Ground_nut_field_.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "soybean": {
+    "title": "Glycine max1.jpg",
+    "author": "KENPEI",
+    "source": "https://commons.wikimedia.org/wiki/File:Glycine_max1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "v": "20261214a"
+  },
+  "sunflower": {
+    "title": "Helianthus annuus field.jpg",
+    "author": "Jdtravers",
+    "source": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_field.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "mustard": {
+    "title": "Blooming mustard (Brassica juncea, Sarso) field along a village path in winter morning mist, India.jpg",
+    "author": "Gkm563",
+    "source": "https://commons.wikimedia.org/wiki/File:Blooming_mustard_(Brassica_juncea,_Sarso)_field_along_a_village_path_in_winter_morning_mist,_India.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "v": "20261214a"
+  },
+  "sesame": {
+    "title": "Sesame Sesamum indicum farm in andhra JEG5192.jpg",
+    "author": "PJeganathan",
+    "source": "https://commons.wikimedia.org/wiki/File:Sesame_Sesamum_indicum_farm_in_andhra_JEG5192.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "castor": {
+    "title": "A castor field.jpg",
+    "author": "Deccantrap",
+    "source": "https://commons.wikimedia.org/wiki/File:A_castor_field.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "v": "20261214a"
+  },
+  "cotton": {
+    "title": "Closeup image of a cotton field in Raichur Karnataka.jpg",
+    "author": "Nabina Chakraborty, WELL Labs",
+    "source": "https://commons.wikimedia.org/wiki/File:Closeup_image_of_a_cotton_field_in_Raichur_Karnataka.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "sugarcane": {
+    "title": "Ceruku field , sugarcane crop.JPG",
+    "author": "Bhaskaranaidu",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceruku_field_,_sugarcane_crop.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "tobacco": {
+    "title": "Tobacco crop, close view; Clover, VA; 2013-07-14.JPG",
+    "author": "Emw",
+    "source": "https://commons.wikimedia.org/wiki/File:Tobacco_crop,_close_view;_Clover,_VA;_2013-07-14.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "tomato": {
+    "title": "Tomatoes in the field (4648307711).jpg",
+    "author": "Dwight Sipler",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomatoes_in_the_field_(4648307711).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "v": "20261214a"
+  },
+  "potato": {
+    "title": "Potato Flower on the field.jpg",
+    "author": "Ezhuttukari",
+    "source": "https://commons.wikimedia.org/wiki/File:Potato_Flower_on_the_field.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "chilli": {
+    "title": "09851jfSan Rafael Bulacan Capsicum annuum Diliman Paddy Vegetable Fields Roadsfvf 03.JPG",
+    "author": "Judgefloro",
+    "source": "https://commons.wikimedia.org/wiki/File:09851jfSan_Rafael_Bulacan_Capsicum_annuum_Diliman_Paddy_Vegetable_Fields_Roadsfvf_03.JPG",
+    "license": "Public domain",
+    "license_url": "",
+    "v": "20261214a"
+  },
+  "brinjal": {
+    "title": "Solanum melongena 03458.JPG",
+    "author": "Vengolis",
+    "source": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_03458.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "mango": {
+    "title": "Mangifera indica fruit in India.jpg",
+    "author": "মৌচুমী",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangifera_indica_fruit_in_India.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "v": "20261214a"
+  },
+  "banana": {
+    "title": "Banana Plantation Bandipur Kabini Sep22 A7C 03029.jpg",
+    "author": "Timothy A. Gonsalves",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_Plantation_Bandipur_Kabini_Sep22_A7C_03029.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "papaya": {
+    "title": "Carica papaya 26zz.jpg",
+    "author": "David J. Stang",
+    "source": "https://commons.wikimedia.org/wiki/File:Carica_papaya_26zz.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "pomegranate": {
+    "title": "Granatäpfel am Baum.jpg",
+    "author": "Kritzolina",
+    "source": "https://commons.wikimedia.org/wiki/File:Granat%C3%A4pfel_am_Baum.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "v": "20261214a"
+  },
+  "coconut": {
+    "title": "Cocos nucifera plantation in continental India (Nagesh).jpg",
+    "author": "Nagesh Kamath from Bangalore, India",
+    "source": "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_plantation_in_continental_India_(Nagesh).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "v": "20261214a"
+  },
+  "jute": {
+    "title": "Jute field.jpg",
+    "author": "Malcolm Manners from Lakeland FL, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Jute_field.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "v": "20261214a"
+  },
+  "onion": {
+    "title": "Closeup of the onion cultivation in a field crop.jpg",
+    "author": "Vivo78",
+    "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_the_onion_cultivation_in_a_field_crop.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "v": "20261214a"
+  },
+  "cowpea": {
+    "title": "Vigna unguiculata habit1.jpg",
+    "author": "Macleay Grass Man",
+    "source": "https://commons.wikimedia.org/wiki/File:Vigna_unguiculata_habit1.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "v": "20261214a"
   }
 }
